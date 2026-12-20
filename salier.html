@@ -1,0 +1,1468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%231b1f23'/><rect x='24' y='25' width='52' height='5' rx='1' fill='%23ffffff'/><rect x='27' y='34' width='7' height='32' rx='1' fill='%23ffffff'/><rect x='40' y='34' width='7' height='32' rx='1' fill='%23ffffff'/><rect x='53' y='34' width='7' height='32' rx='1' fill='%23ffffff'/><rect x='66' y='34' width='7' height='32' rx='1' fill='%23ffffff'/><rect x='24' y='70' width='52' height='5' rx='1' fill='%23ffffff'/></svg>" />
+    <title>
+      Salesforce Enterprise Architecture: OCEAN &amp; SAILER Playbook
+    </title>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        line-height: 1.6;
+        color: #1e293b;
+        background-color: #ffffff;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 32px 24px 60px;
+      }
+
+      h1 {
+        font-size: 28px;
+        color: #0f172a;
+        margin-bottom: 12px;
+      }
+
+      h1,
+      h2 {
+        scroll-margin-top: 80px;
+        /* Replace 80px with your nav height + ~16px breathing room */
+      }
+
+      .subtitle {
+        font-size: 15px;
+        color: #475569;
+        margin-bottom: 20px;
+      }
+
+      p {
+        font-size: 15px;
+        color: #1e293b;
+      }
+
+      p.deliverable-area {
+        font-size: 26px;
+        color: #0f172a;
+        margin-top: 36px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid blue;
+        padding-bottom: 6px;
+        scroll-margin-top: 76px;
+      }
+
+      p.deliverable {
+        font-size: 22px;
+        color: #1e293b;
+        margin-top: 22px;
+        margin-bottom: 8px;
+      }
+
+      h2 {
+        font-size: 24px;
+        color: #2563eb;
+        margin-top: 22px;
+        margin-bottom: 8px;
+      }
+
+      h4 {
+        font-size: 15px;
+        color: #334155;
+        margin-top: 16px;
+        margin-bottom: 6px;
+      }
+
+      li {
+        font-size: 15px;
+        color: #1e293b;
+      }
+
+      ul,
+      ol {
+        margin-top: 8px;
+        margin-bottom: 16px;
+        padding-left: 24px;
+      }
+
+      li {
+        margin-bottom: 6px;
+      }
+
+      .top-nav {
+        position: sticky;
+        top: 0;
+        background-color: #ffffff;
+        border-top: 1px solid #e2e8f0;
+        border-bottom: 2px solid #cbd5e1;
+        padding: 12px 0;
+        margin-bottom: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        z-index: 100;
+      }
+
+      .nav-group-label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #64748b;
+        margin-right: 4px;
+      }
+
+      .top-nav a {
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 15px;
+        color: #0f172a;
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 6px 13px;
+      }
+
+      .top-nav a:hover {
+        background-color: #f8fafc;
+        border-color: #0f172a;
+      }
+
+      .nav-divider {
+        border-left: 2px solid #cbd5e1;
+        height: 24px;
+        margin: 0 10px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 18px 0;
+        background-color: #ffffff;
+      }
+
+      th,
+      td {
+        border: 1px solid #cbd5e1;
+        padding: 11px 14px;
+        text-align: left;
+        vertical-align: top;
+        background-color: #ffffff;
+        color: #1e293b;
+        font-size: 14px;
+      }
+
+      th {
+        font-weight: 700;
+        color: #0f172a;
+        border-bottom: 2px solid #94a3b8;
+      }
+
+      /* Styles the first row like your screenshot */
+      /*
+      table tr:first-of-type td,
+      table tr:first-of-type th {
+        font-weight: 700;
+        font-size: 1.05em;
+        color: #1f2937;
+        background-color: #ffffff;
+        border-bottom: 2px solid #93c5fd;
+        padding: 12px 16px;
+        text-align: left;
+        vertical-align: top;
+      }
+      */
+
+      ul.track-list li:last-child {
+        list-style-type: none;
+      }
+
+      ul.track-list li:last-child p {
+        color: #3b82f6;
+      }
+
+      p.track-id {
+        font-size: 1.17em;
+        /* Standard browser size for h3 (~18.7px) */
+        font-weight: 700;
+        color: #0f172a;
+        /* Slightly darker slate for heading contrast */
+        margin-bottom: 0.5em;
+      }
+
+      table.discovery-topics {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        margin: 0 auto;
+        width: fit-content;
+      }
+
+      table.discovery-topics td {
+        border: 1px solid #cccccc;
+        padding: 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      /* Narrow first column for vertical sequence (a. - k.) */
+      table.discovery-topics th.seq-col,
+      table.discovery-topics td.seq-col {
+        width: 45px;
+        text-align: center;
+        font-weight: bold;
+        text-transform: lowercase;
+        background-color: #f4f4f4;
+        color: #444444;
+      }
+
+      /* Equal width for the 5 Ramp columns */
+      table.discovery-topics th:not(.seq-col),
+      table.discovery-topics td:not(.seq-col) {
+        width: calc((100% - 45px) / 5);
+      }
+
+      table.discovery-topics thead th {
+        background-color: #f4f4f4;
+        font-weight: bold;
+      }
+
+      table.discovery-topics tbody td {
+        padding: 10px 14px;
+        /* Strong, crisp vertical borders */
+        border-left: 1px solid rgba(0, 0, 0, 0.35);
+        border-right: 1px solid rgba(0, 0, 0, 0.35);
+        /* Very faded horizontal borders */
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      }
+
+      /* Reset first topic row to normal weight & standard border */
+      table.discovery-topics tbody tr:first-of-type td:not(.seq-col) {
+        font-weight: normal;
+        border-bottom: 1px solid #cccccc;
+      }
+
+      table.discovery-topics th:nth-child(even),
+      table.discovery-topics td:nth-child(even) {
+        background-color: #fafafa;
+      }
+
+      .arrow-down {
+        display: inline-block;
+        margin-left: 6px;
+        font-weight: bold;
+        color: #555555;
+      }
+
+      /* ocean */
+      .ocean-wrapper {
+        font-family: Arial, sans-serif;
+        margin-left: 20px;
+        color: #1f2937;
+      }
+
+      .ocean-title {
+        margin-bottom: 4px;
+        font-size: 22px;
+        color: #111827;
+      }
+
+      .ocean-subtitle {
+        margin-top: 0;
+        margin-bottom: 18px;
+        font-size: 14px;
+        color: #4b5563;
+        font-style: italic;
+      }
+
+      /* ARMS Execution Bar */
+      .arms-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .arms-card {
+        border: 1px solid #d1d5db;
+        border-left: 4px solid #2563eb;
+        background-color: #f8fafc;
+        padding: 12px 14px;
+        border-radius: 4px;
+      }
+
+      .arms-card-title {
+        font-size: 14px;
+        font-weight: bold;
+        color: #1e3a8a;
+        margin: 0 0 6px 0;
+      }
+
+      .arms-card-title a {
+        color: inherit;
+        /* Forces the link to use .arms-card-title's color */
+        text-decoration: none;
+        /* Also removes the default underline */
+      }
+
+      /* Optional: Keep the same color even after the user clicks it */
+      .arms-card-title a:visited {
+        color: inherit;
+      }
+
+      .arms-card-title span.arms-letter {
+        display: inline-block;
+        background-color: #2563eb;
+        color: #ffffff;
+        width: 20px;
+        height: 20px;
+        line-height: 20px;
+        text-align: center;
+        border-radius: 3px;
+        margin-right: 6px;
+        font-size: 12px;
+      }
+
+      .arms-card-desc {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.4;
+        color: #374151;
+      }
+
+      /* Scoped Table Styles */
+      table.discovery-topics {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        border-collapse: separate;
+        border-spacing: 12px 0;
+        /* 12px white gap between columns, 0px between rows */
+        background-color: #ffffff;
+        table-layout: fixed;
+        /* Forces exact equal column widths */
+      }
+
+      table.discovery-topics th,
+      table.discovery-topics td {
+        border: 1px solid #cccccc;
+        padding: 12px;
+        text-align: left;
+        vertical-align: top;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+        background-color: #f4f7fa;
+        /* Your column/cell background color */
+        border-bottom: 1px solid #d9e2ec;
+        /* Optional horizontal divider inside each column */
+      }
+
+      /* Narrow first column for vertical Beacon sequence (a. - k.) */
+      table.discovery-topics th.seq-col,
+      table.discovery-topics td.seq-col {
+        width: 75px;
+        text-align: center;
+        font-weight: bold;
+        background-color: #eef2f6;
+        color: #334155;
+      }
+
+      table.discovery-topics td.seq-col {
+        text-transform: lowercase;
+      }
+
+      /* Equal width for the 5 Seas (O-C-E-A-N) */
+      table.discovery-topics th:not(.seq-col),
+      table.discovery-topics td:not(.seq-col) {
+        width: calc((100% - 75px) / 5);
+      }
+
+      table.discovery-topics thead th {
+        background-color: #f4f4f4;
+        font-weight: bold;
+        color: #111827;
+      }
+
+      /* Alternate Column Shading (shades columns C and A) */
+      table.discovery-topics th:not(.seq-col):nth-child(even),
+      table.discovery-topics td:not(.seq-col):nth-child(even) {
+        background-color: #ffffff;
+      }
+
+      /* Reset first topic row to normal weight & standard border */
+      table.discovery-topics tbody tr:first-of-type td:not(.seq-col) {
+        font-weight: normal;
+        border-bottom: 1px solid #cccccc;
+      }
+
+      .arrow-down {
+        display: inline-block;
+        margin-left: 5px;
+        font-weight: bold;
+        color: #4b5563;
+      }
+
+      .ocean-heading {
+        background-color: #2B65EC;
+        /* Ocean blue background */
+        color: #FFFFFF;
+        /* White text for high contrast */
+        padding: 12px 20px;
+        /* Space inside the colored box */
+        border-radius: 6px;
+        /* Optional: slightly rounded corners */
+      }
+    </style>
+
+  </head>
+
+  <body>
+
+    <h1>Delivering Architecture - SF EA</h1>
+   
+    <nav  aria-label="Architecture Sections">
+      <a href="#part2" title="Scalable System Architecture">S</a>
+      <a href="#apl-a" title="Active Security">A</a>
+      <a href="#apl-i" title="Integrated Solution">I</a>
+      <a href="#apl-l" title="Lean & Scalable Data Architecture">L</a>
+      <a href="#apl-e" title="Environment Development & Deployment Planning">E</a>
+      <a href="#apl-r" title="Review, Communicating & Socializing Your Solution">R</a>
+    </nav>
+    <section>
+
+
+    <!-- DESIGN DELIVERY SAILER -->
+    <section>
+
+      <div class="part-banner" id="part2">
+        <ul>
+          <li><u>S</u>calable System Architecture in Salesforce</li>
+          <li><u>A</u>ctive Security Architecture in Salesforce</li>
+          <li><u>I</u>ntegration Architecture of Salesforce Within Enterprise</li>
+          <li><u>L</u>ean Data Architecture Within and Touching Salesforce</li>
+          <li><u>E</u>nvironment Development & Deployment Planning</li>
+        </ul>
+      </div>
+
+      <h2 id="apl-s">Scalable System Architecture in Salesforce</h2>
+      <p class="goal-box"><strong>Goal:</strong> Define the right org footprint, license mix, and external system boundaries before building anything.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Focus Area</th>
+            <th>Enterprise Architect Level (Cover This)</th>
+            <th>Developer / Admin Level (Skip This)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Org Strategy</strong></td>
+            <td>Choosing <strong>Single-Org vs. Multi-Org</strong> based on data residency (GDPR), business unit autonomy, and shared processes.</td>
+            <td>Configuring individual org settings or managing sandbox refreshes.</td>
+          </tr>
+          <tr>
+            <td><strong>License Strategy</strong></td>
+            <td>Mapping personas to the most cost-effective licenses (<strong>Sales/Service</strong>, <strong>Platform</strong>, <strong>Customer Community vs. Plus</strong>, <strong>Integration</strong>).</td>
+            <td>Assigning licenses or permission set licenses to individual user records.</td>
+          </tr>
+          <tr>
+            <td><strong>System Landscape</strong></td>
+            <td>Drawing the <strong>system-of-record map</strong> (deciding what lives in Salesforce vs. ERP, Data Warehouse, or Middleware).</td>
+            <td>Building custom objects or configuring connected app endpoints.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="scenario-box">
+        <strong>Practical Scenario:</strong> A global bank acquires a European wealth management firm. Instead of merging into their US org immediately, you recommend a <strong>Multi-Org strategy</strong> to satisfy strict EU GDPR data residency laws, using <strong>Salesforce-to-Salesforce</strong> or <strong>MuleSoft</strong> to roll up anonymized executive reporting to headquarters.
+      </div>
+      <a class="back-top" href="#top">↑ Back to top</a>
+
+      <h2 id="apl-a">Active Security Architecture in Salesforce</h2>
+      <p class="goal-box"><strong>Goal:</strong> Layer identity, record-level sharing, and encryption together so users only see what they should.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Focus Area</th>
+            <th>Enterprise Architect Level (Cover This)</th>
+            <th>Developer / Admin Level (Skip This)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Record-Level Sharing</strong></td>
+            <td>Designing <strong>OWD (Org-Wide Defaults)</strong>, <strong>Role Hierarchy</strong>, <strong>Criteria-Based Sharing</strong>, and <strong>Apex Managed Sharing</strong> for complex visibility.</td>
+            <td>Creating individual sharing rules or public groups in Setup.</td>
+          </tr>
+          <tr>
+            <td><strong>External Portal Security</strong></td>
+            <td>Choosing <strong>Account Roles vs. Sharing Sets</strong> for Experience Cloud users to prevent role explosion at scale.</td>
+            <td>Configuring Experience Builder page visibility or login branding.</td>
+          </tr>
+          <tr>
+            <td><strong>Compliance &amp; Shield</strong></td>
+            <td>Applying <strong>Shield Platform Encryption</strong> (deterministic vs. probabilistic), <strong>Field Audit Trail</strong>, and <strong>Event Monitoring</strong> for regulated data.</td>
+            <td>Generating tenant secrets or writing Event Monitoring SOQL queries.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="scenario-box">
+        <strong>Practical Scenario:</strong> A healthcare portal has 500,000 patients viewing their own lab results. Instead of creating portal roles (which hits limits and hurts performance), you set OWD to <strong>Private</strong> and use <strong>Sharing Sets</strong> (matching <code>User.Contact.AccountId</code> to <code>Lab_Result__c.Patient__c</code>), while enabling <strong>Shield Probabilistic Encryption</strong> on SSN fields.
+      </div>
+      <a class="back-top" href="#top">↑ Back to top</a>
+
+      <h2 id="apl-i">Integration Architecture of Salesforce Within Enterprise</h2>
+      <p class="goal-box"><strong>Goal:</strong> Combine your <code>OCEAN</code> design patterns and APIs into an end-to-end multi-system flow.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Focus Area</th>
+            <th>Enterprise Architect Level (Cover This)</th>
+            <th>Developer / Admin Level (Skip This)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>End-to-End Orchestration</strong></td>
+            <td>Sequencing multi-step cross-system processes (e.g., <em>Quote -&gt; Order -&gt; ERP Inventory -&gt; Billing</em>) with clear handoffs.</td>
+            <td>Writing composite REST payloads or MuleSoft DataWeave mappings.</td>
+          </tr>
+          <tr>
+            <td><strong>Error &amp; Compensation</strong></td>
+            <td>Designing <strong>compensating transactions</strong> (how to roll back step 1 in Salesforce if step 3 fails in SAP).</td>
+            <td>Coding retry loops or custom error logging objects.</td>
+          </tr>
+          <tr>
+            <td><strong>API Governance</strong></td>
+            <td>Enforcing <strong>API Gateway</strong> policies (rate limiting, caching, versioning) so external consumers don't exhaust Salesforce daily API limits.</td>
+            <td>Configuring individual HTTP status codes or Postman test collections.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="scenario-box">
+        <strong>Practical Scenario:</strong> When an order submits, Salesforce publishes a <strong>Platform Event</strong> to <strong>MuleSoft</strong> (<em>Fire-and-Forget</em>). MuleSoft reserves stock in SAP and calls back to update Salesforce's <code>Order_Status__c</code> via <strong>REST API</strong>. If SAP fails, MuleSoft publishes a failure event so Salesforce alerts the rep instead of leaving a phantom order.
+      </div>
+      <a class="back-top" href="#top">↑ Back to top</a>
+
+      <h2 id="apl-l">Lean Data Architecture Within and Touching Salesforce</h2>
+      <p class="goal-box"><strong>Goal:</strong> Keep the solution simple (avoiding over-engineering) while ensuring the data model survives millions of records.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Focus Area</th>
+            <th>Enterprise Architect Level (Cover This)</th>
+            <th>Developer / Admin Level (Skip This)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lean Design (Anti-Bloat)</strong></td>
+            <td>Challenging requirements to <strong>use standard objects</strong> (<code>Account</code>, <code>Case</code>, <code>Asset</code>) over custom objects and avoiding unnecessary middleware or AppExchange tools.</td>
+            <td>Cleaning up unused custom fields or refactoring Flow elements.</td>
+          </tr>
+          <tr>
+            <td><strong>Skew Prevention</strong></td>
+            <td>Preventing <strong>Account Skew</strong>, <strong>Ownership Skew</strong> (&gt;10,000 records owned by one user), and <strong>Lookup Skew</strong> that cause record-locking errors.</td>
+            <td>Reassigning records via Data Loader or indexing individual fields.</td>
+          </tr>
+          <tr>
+            <td><strong>LDV &amp; Archiving</strong></td>
+            <td>Designing <strong>data tiering</strong> (hot data in Salesforce, warm/cold data in Big Objects or external data lakes accessed via <strong>Salesforce Connect</strong>).</td>
+            <td>Writing Batch Apex purge jobs or configuring OData table syncs.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="scenario-box">
+        <strong>Practical Scenario:</strong> A client asks for a custom <code>Equipment__c</code> object and a custom mobile sync engine for field techs. You apply <strong>Lean Architecture</strong> by using the standard <strong>Asset</strong> object and out-of-the-box <strong>Salesforce Field Service</strong> offline caching, while partitioning 10M historical work orders into <strong>Big Objects</strong> so mobile syncs stay fast.
+      </div>
+      <a class="back-top" href="#top">↑ Back to top</a>
+
+      <h2 id="apl-e">Environment Development &amp; Deployment Planning</h2>
+      <p class="goal-box"><strong>Goal:</strong> Orchestrate multiple teams, sandboxes, and release waves safely from build to go-live.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Focus Area</th>
+            <th>Enterprise Architect Level (Cover This)</th>
+            <th>Developer / Admin Level (Skip This)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sandbox Topology</strong></td>
+            <td>Mapping <strong>Dev -&gt; Dev Pro -&gt; Integration (Partial) -&gt; UAT (Full Copy) -&gt; Prod</strong> and defining data-seeding/masking rules for testing.</td>
+            <td>Refreshing sandboxes or running data-masking scripts manually.</td>
+          </tr>
+          <tr>
+            <td><strong>Multi-Team Governance</strong></td>
+            <td>Preventing collisions across parallel scrum teams using <strong>Unlocked Packages</strong>, feature flags, and clear release cadences.</td>
+            <td>Resolving XML merge conflicts in Git or creating package versions.</td>
+          </tr>
+          <tr>
+            <td><strong>Cutover &amp; Rollback</strong></td>
+            <td>Planning <strong>go-live sequencing</strong> (data migration order, integration freeze windows, smoke tests, and go/no-go rollback criteria).</td>
+            <td>Running <code>sf project deploy</code> CLI commands or loading CSVs during cutover.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="scenario-box">
+        <strong>Practical Scenario:</strong> Three scrum teams are building Sales, Service, and Portal features simultaneously. You split the metadata into three <strong>Unlocked Packages</strong> sharing a core base package, enforce <strong>GitHub PR <code>--dry-run</code> checks</strong> into a shared Integration sandbox, and schedule a phased weekend cutover (Master Data -&gt; Transactional Data -&gt; Cutover Integrations).
+      </div>
+      <a class="back-top" href="#top">↑ Back to top</a>
+
+      <h2 id="apl-r">Review, Communicating &amp; Socializing Your Solution</h2>
+      <p class="goal-box"><strong>Goal:</strong> Translate technical architecture into clear diagrams and business trade-offs that win executive and Review Board sign-off.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Focus Area</th>
+            <th>Enterprise Architect Level (Cover This)</th>
+            <th>Developer / Admin Level (Skip This)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Architecture Artifacts</strong></td>
+            <td>Producing clean, standardized views: <strong>System Landscape</strong>, <strong>Data Model (ERD)</strong>, <strong>Role Hierarchy</strong>, and <strong>Sequence Diagrams</strong>.</td>
+            <td>Writing low-level technical design specs or code comments.</td>
+          </tr>
+          <tr>
+            <td><strong>Trade-Off Justification</strong></td>
+            <td>Explaining <strong>why</strong> you chose Option A over Option B using business drivers (cost, time-to-market, risk, scale)—not just technical preference.</td>
+            <td>Demonstrating live feature demos or UI click-paths.</td>
+          </tr>
+          <tr>
+            <td><strong>Stakeholder Alignment</strong></td>
+            <td>Tailoring the message: speaking <strong>ROI and risk</strong> to executives, <strong>compliance</strong> to InfoSec, and <strong>boundaries</strong> to delivery leads.</td>
+            <td>Running daily stand-ups or updating Jira sprint tickets.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="scenario-box">
+        <strong>Practical Scenario:</strong> The CFO pushes back on the cost of <strong>Shield Platform Encryption</strong> and <strong>MuleSoft</strong>. Instead of arguing technical specs, you present a 1-page trade-off matrix showing how Shield avoids regulatory fines under HIPAA/GDPR and how MuleSoft cuts future ERP integration build time by 50%, securing executive sign-off.
+      </div>
+      <a class="back-top" href="#top">↑ Back to top</a>
+
+      <h2>Master Summary Cheat Sheet: OCEAN + SAILER</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Acronym</th>
+            <th>Pillar</th>
+            <th>Practical Tool / Pattern</th>
+            <th>What You Actually Do on the Job</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            
+            <td><strong>O</strong></td>
+            <td>Ownership &amp; Identity</td>
+            <td>Entra ID SAML SSO + External Client App</td>
+            <td>Federate human logins; use least-privilege API users with OAuth tokens.</td>
+          </tr>
+          <tr>
+            
+            <td><strong>C</strong></td>
+            <td>Core Data Life Cycle</td>
+            <td>Query Plan + Salesforce Connect (OData)</td>
+            <td>Index heavy queries; virtualize archived data instead of bloating storage.</td>
+          </tr>
+          <tr>
+            
+            <td><strong>E</strong></td>
+            <td>Enterprise Design Patterns</td>
+            <td>Platform Events + Async Flows / Queueable</td>
+            <td>Decouple slow integrations from UI saves to prevent row locks.</td>
+          </tr>
+          <tr>
+            
+            <td><strong>A</strong></td>
+            <td>APIs, Integration &amp; Crypto</td>
+            <td>Named Credentials + <code>Crypto.generateMac()</code></td>
+            <td>Store keys out of code; sign outbound webhooks with HMAC-SHA256.</td>
+          </tr>
+          <tr>
+            
+            <td><strong>N</strong></td>
+            <td>Next-Gen Delivery</td>
+            <td>Salesforce CLI (<code>sf</code>) + Git + <code>--dry-run</code></td>
+            <td>Track metadata in Git; validate PRs automatically before merging.</td>
+          </tr>
+          <tr>
+            
+            <td><strong>S</strong></td>
+            <td>Scalable System Architecture</td>
+            <td>Single vs. Multi-Org + License Mapping</td>
+            <td>Align org boundaries with GDPR/autonomy; optimize license costs.</td>
+          </tr>
+          <tr>
+            
+            <td><strong>A</strong></td>
+            <td>Arch Security</td>
+            <td>OWD + Sharing Sets + Shield Encryption</td>
+            <td>Prevent portal role explosion; encrypt regulated PII/PHI at rest.</td>
+          </tr>
+          <tr>
+            
+            <td><strong>I</strong></td>
+            <td>Integrated Solution</td>
+            <td>MuleSoft Orchestration + Compensation</td>
+            <td>Sequence multi-system flows; design rollback paths when downstream fails.</td>
+          </tr>
+          <tr>
+            
+            <td><strong>L</strong></td>
+            <td>Lean &amp; Scalable Data</td>
+            <td>Standard Objects + Skew Prevention + Big Objects</td>
+            <td>Avoid over-engineering; prevent record locks and tier cold data.</td>
+          </tr>
+          <tr>
+            
+            <td><strong>E</strong></td>
+            <td>Environment &amp; Deployment</td>
+            <td>Sandbox Topology + Unlocked Packages</td>
+            <td>Isolate multi-team builds; govern cutover windows and rollback criteria.</td>
+          </tr>
+          <tr>
+            
+            <td><strong>R</strong></td>
+            <td>Review &amp; Socializing</td>
+            <td>ERD / Sequence Diagrams + Trade-Off Matrix</td>
+            <td>Justify architecture decisions using business ROI, risk, and scale.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <br>
+      <br>
+      <hr>
+
+    </section>
+
+    <!--  Delivery Example  -->
+    <section>
+      <h1>SAILER — Oceanic Horizon Cruise Lines</h1>
+      <p>Delivery Example</p>
+      <br>
+
+      <table>
+        <tr>
+          <td>ENTERPRISE ARCHITECTURE SOLUTION DESIGN &amp; DELIVERY PLAYBOOK<br>
+            Part 2: SAILER — Oceanic Horizon Cruise Lines<br>
+            Unified Blueprint Across Single Cruises, Packages, Annual &#x27;SailPass&#x27; Subscriptions, Experience Deck &amp; Amex B2B2C Channels | Grounded in Part 1: OCEAN EA Toolkit</td>
+        </tr>
+      </table>
+
+      <table>
+        <tr>
+          <td>Client / Domain</td>
+          <td>Architecture Phase</td>
+          <td>Upstream Baseline</td>
+          <td>Review Status</td>
+        </tr>
+        <tr>
+          <td>Oceanic Horizon Cruise Lines<br>
+            (D2C, Cruise View Portal &amp; Amex)</td>
+          <td>Part 2: SAILER<br>
+            (Solution Design &amp; Delivery)</td>
+          <td>Part 1: OCEAN Toolkit<br>
+            (O-C-E-A-N Guardrails)</td>
+          <td>ARB Ready / Baseline v1.0</td>
+        </tr>
+      </table>
+
+      <p>1. Executive Voyage Metaphor &amp; Daily Cruise Operations Analogy</p>
+
+      <p>While Part 1: OCEAN provisioned the vessel, stocked the manifest, and cleared port authority prior to departure, Part 2: SAILER governs the active voyage at sea—coordinating guests, crew, and supply vessels in real time without collisions or downtime. This 100% daily cruise operations analogy aligns non-technical executives across all SAILER architecture tracks.</p>
+
+      <table>
+        <tr>
+          <td>Cruise Voyage Zone</td>
+          <td>Daily Shipboard &amp; Port Operations (Live Voyage)</td>
+          <td>SAILER Pillars</td>
+          <td>Concrete Salesforce &amp; Enterprise Implementation</td>
+        </tr>
+        <tr>
+          <td>Zone 1: The Bridge &amp; Fleet Command</td>
+          <td>Captain and navigation officers monitor radar, plot sea lanes, and coordinate berthing slots with ports so two ships never claim the same dock.</td>
+          <td>S — Scalable System<br>
+            I — Integration</td>
+          <td>Single Global Production Org acts as central command, while MuleSoft API Gateway orchestrates synchronous cabin/deck locks with Seaware CRS so D2C and Amex never double-book.</td>
+        </tr>
+        <tr>
+          <td>Zone 2: VIP Experience Deck &amp; Gangway Security</td>
+          <td>Crew verify NFC wristbands at the private Experience Deck entrance, inspect passenger passports at gangways, and keep crew-only zones locked.</td>
+          <td>A — Active Security</td>
+          <td>Zero-Trust OWD (Private) + Sharing Sets scale to 1.2M+ guests with zero role explosion; Shield BYOK encryption protects passports &amp; medical notes; mTLS/HMAC secures Amex APIs.</td>
+        </tr>
+        <tr>
+          <td>Zone 3: Galley &amp; Supply Vessel Rendezvous</td>
+          <td>Chefs pull daily ingredients from active prep fridges while bulk storage stays below deck—and dedicated bunkering oil tankers and grocery supply ships replenish alongside without crowding guest decks.</td>
+          <td>L — Lean Data</td>
+          <td>Hot Data (active bookings/SailPass) stays in Core CRM; Warm/Cold Data (past voyages &amp; 50M+ POS/deck scans) offloads to Big Objects, Data Cloud &amp; AWS; fuel/grocery ships stay in SAP ERP.</td>
+        </tr>
+        <tr>
+          <td>Zone 4: Cruise View Concierge &amp; Amex Lounge</td>
+          <td>Guests tap self-service kiosks to book Day-4 Experience Deck cabanas, Amex Travel Advisors assist Platinum cardholders at a dedicated desk, and crew shift rotations run seamlessly.</td>
+          <td>E — Environments<br>
+            R — Review &amp; Socialize</td>
+          <td>Cruise View Portal &amp; Amex Advisor Portal run on dual Experience Cloud sites; 4 Unlocked Packages + Anypoint MQ weekend cutover buffer enable zero-booking-loss releases; ADRs align leadership.</td>
+        </tr>
+      </table>
+
+      <p>Master SAILER Deliverables &amp; OCEAN Input Mapping</p>
+
+      <table>
+        <tr>
+          <td>SAILER Pillar</td>
+          <td>Step-by-Step Architecture Deliverables</td>
+          <td>Key Architectural Decisions</td>
+          <td>Mapped Part 1: OCEAN Input</td>
+        </tr>
+        <tr>
+          <td>S — Scalable System Architecture</td>
+          <td>1. Org Strategy Decision Matrix<br>
+            2. Persona-to-License Mapping Sheet<br>
+            3. System-of-Record Boundary Diagram</td>
+          <td>Single Global Org + Data Cloud; Login-based Guest Portal &amp; Member-based Amex Portal; Seaware CRS &amp; SAP ERP System-of-Record boundaries.</td>
+          <td>O — Ownership &amp; IAM<br>
+            C — Core Data Life Cycle</td>
+        </tr>
+        <tr>
+          <td>A — Active Security Architecture</td>
+          <td>1. Record-Level Visibility &amp; OWD Matrix<br>
+            2. Experience Cloud Scale Strategy<br>
+            3. Compliance &amp; Shield Encryption Blueprint</td>
+          <td>Private OWD across commercial objects; Person Accounts + Sharing Sets (zero role explosion); Shield BYOK Probabilistic &amp; Deterministic encryption.</td>
+          <td>O — Ownership &amp; IAM<br>
+            A — APIs &amp; Crypto</td>
+        </tr>
+        <tr>
+          <td>I — Integration Architecture</td>
+          <td>1. End-to-End Sequence Diagrams<br>
+            2. Error Handling &amp; Compensation Runbook<br>
+            3. API Governance &amp; Gateway Policy Spec</td>
+          <td>Sync REST/GraphQL (&lt;1.5s) cabin locks + Async Platform Events; Distributed Saga payment/inventory rollbacks; TLS 1.3, mTLS &amp; HMAC-SHA256.</td>
+          <td>E — Enterprise Design Patterns<br>
+            A — APIs &amp; Crypto</td>
+        </tr>
+        <tr>
+          <td>L — Lean Data Architecture</td>
+          <td>1. Canonical ERD &amp; Object Justification<br>
+            2. Skew Mitigation &amp; Indexing Plan<br>
+            3. Data Tiering &amp; Archiving Blueprint</td>
+          <td>85% Standard Objects + 2 justified custom objects; &lt;10,000 skew cap &amp; Skinny Tables; Hot (18m CRM) -&gt; Warm (5y Big Objects) -&gt; Cold (Data Cloud/AWS).</td>
+          <td>C — Core Data Life Cycle</td>
+        </tr>
+        <tr>
+          <td>E — Environment &amp; Deployment</td>
+          <td>1. Sandbox Topology &amp; Seeding Map<br>
+            2. Modularity &amp; Branching Governance<br>
+            3. Cutover &amp; Rollback Runbook</td>
+          <td>5-tier sandbox pipeline + Salesforce Data Mask; 4 Unlocked Packages + GitHub Actions --dry-run gates; Anypoint MQ weekend cutover buffer.</td>
+          <td>N — Next-Gen Delivery</td>
+        </tr>
+        <tr>
+          <td>R — Review, Communicating &amp; Socializing</td>
+          <td>1. Executive Architecture Deck (1-Pagers)<br>
+            2. Architecture Decision Records (ADRs)<br>
+            3. Stakeholder Alignment Brief</td>
+          <td>+18% ancillary Experience Deck revenue &amp; -42% TCO business case; ADRs 001-005 trade-off records; tailored briefs for CFO, CISO, Ops &amp; Scrum.</td>
+          <td>All OCEAN Pillars (O-C-E-A-N)</td>
+        </tr>
+      </table>
+
+      <p>Pillar S — Scalable System Architecture in Salesforce</p>
+
+      <p>Deliverable S1: Org Strategy Decision Matrix</p>
+
+      <p>Executive Decision: Selected Topology: Single Global Production Org (Hyperforce) with Multi-Brand Business Unit Isolation, paired with Salesforce Data Cloud for onboard telemetry and dual Experience Cloud portals.</p>
+
+      <p>Unlike isolated regional banks, a cruise line operates a shared global fleet. A guest booking via Amex Travel in New York may sail a Mediterranean itinerary, hold an annual SailPass subscription, and upgrade to the Experience Deck mid-voyage. Splitting orgs by channel or product would fracture the Golden Guest Record and create duplicate cabin inventory locks.</p>
+
+      <table>
+        <tr>
+          <td>Evaluation Dimension</td>
+          <td>Wt</td>
+          <td>Option A: Single Global Org (Recommended)</td>
+          <td>Option B: Multi-Org by Channel (D2C + Amex)</td>
+          <td>Option C: Multi-Org by Region (NA + EMEA)</td>
+        </tr>
+        <tr>
+          <td>Unified Guest 360 &amp; Loyalty<br>
+            (Trips + SailPass + Deck)</td>
+          <td>35%</td>
+          <td>Score: 5/5 — Single Person Account holds individual cruises, SailPass subscriptions, loyalty tier, and Deck credits natively.</td>
+          <td>Score: 1/5 — Guest booking D2C and via Amex creates split identities; loyalty &amp; Deck entitlements desync.</td>
+          <td>Score: 2/5 — Frequent cruisers sailing Alaska and Fjords require complex cross-org identity stitching.</td>
+        </tr>
+        <tr>
+          <td>Real-Time Cabin &amp; Deck Inventory Integrity</td>
+          <td>25%</td>
+          <td>Score: 5/5 — Single Booking facade prevents double-booking cabins or overselling Experience Deck passes across APIs.</td>
+          <td>Score: 2/5 — Requires distributed two-phase commit locking across orgs to prevent D2C and Amex collisions.</td>
+          <td>Score: 3/5 — Ships reposition seasonally between regions, forcing mid-year inventory migrations.</td>
+        </tr>
+        <tr>
+          <td>Amex B2B2C Isolation &amp; Security</td>
+          <td>20%</td>
+          <td>Score: 4/5 — Enforced cleanly via Experience Cloud Partner Central, Sharing Sets, and dedicated API Integration Users.</td>
+          <td>Score: 5/5 — Hard physical org boundary between internal call center reps and external Amex advisors.</td>
+          <td>Score: 3/5 — Amex operates globally; regional orgs force Amex to integrate with multiple endpoints.</td>
+        </tr>
+        <tr>
+          <td>GDPR &amp; Maritime Data Residency</td>
+          <td>10%</td>
+          <td>Score: 4/5 — Handled via Hyperforce region hosting, Data Cloud consent flags, and Shield field-level encryption.</td>
+          <td>Score: 3/5 — Still mixes EU and US guests inside both the D2C and Amex orgs.</td>
+          <td>Score: 5/5 — Physical EU data residency for European passengers out of the box.</td>
+        </tr>
+        <tr>
+          <td>Total Cost of Ownership (TCO) &amp; Speed</td>
+          <td>10%</td>
+          <td>Score: 5/5 — Single license pool, single CI/CD pipeline, one Revenue Cloud catalog, and one Amex API.</td>
+          <td>Score: 2/5 — 2x middleware build, 2x AppExchange licensing, and ongoing MDM reconciliation overhead.</td>
+          <td>Score: 2/5 — High admin overhead maintaining identical fleet/package catalogs across orgs.</td>
+        </tr>
+        <tr>
+          <td>Weighted Total</td>
+          <td>100%</td>
+          <td>4.75 / 5.00 (WINNER)</td>
+          <td>2.25 / 5.00</td>
+          <td>2.75 / 5.00</td>
+        </tr>
+      </table>
+
+      <p>Image_placeholder: target-systems.jpg</p>
+
+      <p>Figure S1: Target System-of-Record &amp; Org Boundary Diagram (D2C, Cruise View Portal, Amex, Seaware CRS &amp; SAP Fleet ERP)</p>
+
+      <p>Domain-Specific Architectural Guardrails</p>
+
+      <li>Master Inventory Outside Core CRM: Salesforce holds commercial Orders and Subscriptions, while Seaware CRS owns real-time cabin and Experience Deck capacity locks via synchronous MuleSoft callouts.</li>
+
+      <li>Maritime Supply Chain Boundary: Bunkering oil tankers and grocery/provisioning supply ships remain strictly inside SAP Fleet ERP, surfacing in Salesforce only as critical shortage alerts.</li>
+
+      <li>High-Frequency Shipboard Telemetry Offloaded: Onboard Experience Deck NFC wristband scans and shipboard POS spend stream directly to Data Cloud / Cold Archive, never bloating CRM storage.</li>
+
+      <p>Deliverable S2: Persona-to-License Mapping Sheet</p>
+
+      <table>
+        <tr>
+          <td>Persona &amp; Role</td>
+          <td>Est. Vol</td>
+          <td>Primary Channels &amp; Scope</td>
+          <td>Target Salesforce License</td>
+          <td>Authentication (OCEAN IAM)</td>
+          <td>Architectural Justification</td>
+        </tr>
+        <tr>
+          <td>D2C Call Center Sales &amp; Service Reps</td>
+          <td>450</td>
+          <td>Voice/chat booking for Single Cruises, Packages &amp; SailPass renewals.</td>
+          <td>Sales &amp; Service Cloud Enterprise + Revenue Cloud</td>
+          <td>Microsoft Entra ID (SAML 2.0 + SCIM)</td>
+          <td>Requires full CRM access to Account, Opportunity, Order, Case &amp; proration tools.</td>
+        </tr>
+        <tr>
+          <td>VIP Concierge &amp; Deck Specialists</td>
+          <td>85</td>
+          <td>White-glove service for SailPass VIPs, Deck cabanas &amp; Amex Centurion.</td>
+          <td>Sales &amp; Service Cloud Unlimited + Data Cloud</td>
+          <td>Entra ID (SAML 2.0 + Phishing-Resistant MFA)</td>
+          <td>Needs real-time Data Cloud onboard spend and decrypted passport/VIP notes.</td>
+        </tr>
+        <tr>
+          <td>Fleet &amp; Port Ops Coordinators</td>
+          <td>120</td>
+          <td>Land-side port staff verifying manifests and Deck capacity alerts.</td>
+          <td>Salesforce Platform</td>
+          <td>Entra ID (SAML 2.0 + JIT Provisioning)</td>
+          <td>Avoids full CRM seat costs for staff who only read Voyage &amp; Order manifests.</td>
+        </tr>
+        <tr>
+          <td>Amex Travel Advisors (B2B2C)</td>
+          <td>3,500</td>
+          <td>Amex Advisor Portal quoting cruises, card perks &amp; tracking commissions.</td>
+          <td>Partner Community (Member-Based)</td>
+          <td>Amex Corporate IdP / OIDC Federation</td>
+          <td>Daily active B2B2C advisors make flat member-based pricing more economical.</td>
+        </tr>
+        <tr>
+          <td>Cruise View Portal Guests</td>
+          <td>1.2M+</td>
+          <td>Self-service Experience Deck upgrades, SailPass renewals &amp; itineraries.</td>
+          <td>Customer Community (Login-Based)</td>
+          <td>External Identity (CIAM) / Magic Link</td>
+          <td>Seasonal travelers log in 3-5x/yr; Login-based + Sharing Sets prevents role explosion.</td>
+        </tr>
+        <tr>
+          <td>Amex GDS &amp; Seaware/SAP APIs</td>
+          <td>3</td>
+          <td>Automated B2B2C booking ingestion and bidirectional CRS/ERP inventory sync.</td>
+          <td>Salesforce Integration (API-Only)</td>
+          <td>External Client App (OAuth 2.0 + mTLS)</td>
+          <td>Zero human login; eliminates full-seat waste and enforces least-privilege API scope.</td>
+        </tr>
+      </table>
+
+      <p>Pillar A — Active Security Architecture in Salesforce</p>
+
+      <p>Deliverable A1: Record-Level Visibility &amp; OWD Matrix</p>
+
+      <p>All commercial objects default to Private OWD. Internal staff use a shallow 4-tier Role Hierarchy + Criteria-Based Sharing, while 1.2M+ Cruise View Portal guests and 3,500 Amex Advisors use Sharing Sets to avoid role table bloat.</p>
+
+      <table>
+        <tr>
+          <td>Object Name</td>
+          <td>Int. OWD</td>
+          <td>Ext. OWD</td>
+          <td>Internal Sharing (D2C / VIP / Ops)</td>
+          <td>External Sharing (Guests &amp; Amex)</td>
+          <td>Cruise Business Rationale</td>
+        </tr>
+        <tr>
+          <td>Account / Person Account</td>
+          <td>Private</td>
+          <td>Private</td>
+          <td>Owner-Based + Criteria Sharing (Loyalty_Tier = SailPass VIP -&gt; VIP Queue).</td>
+          <td>Sharing Set (User.AccountId = Account.Id); Amex Regional Directors via Partner Hierarchy.</td>
+          <td>Prevents D2C retail reps from browsing VIP or Amex Centurion guest profiles.</td>
+        </tr>
+        <tr>
+          <td>Opportunity</td>
+          <td>Private</td>
+          <td>Private</td>
+          <td>Criteria Sharing by Channel__c (D2C Pod vs. Amex Partner Support).</td>
+          <td>Sharing Set (User.AccountId = Partner_Agency__c) Read/Write for own agency.</td>
+          <td>Isolates negotiated Amex wholesale rates and commissions from D2C agents.</td>
+        </tr>
+        <tr>
+          <td>Order (Cruises &amp; Deck)</td>
+          <td>Private</td>
+          <td>Private</td>
+          <td>Port Ops gets Read-Only access to orders departing within 14 days.</td>
+          <td>Sharing Set (User.ContactId = BillToContactId) + Apex Sharing for co-travelers.</td>
+          <td>Allows both primary purchaser and cabin mates to book Experience Deck passes.</td>
+        </tr>
+        <tr>
+          <td>Contract (SailPass)</td>
+          <td>Private</td>
+          <td>Private</td>
+          <td>Active SailPass contracts shared with VIP Concierge &amp; Retention Team.</td>
+          <td>Sharing Set (User.AccountId = Contract.AccountId) Read/Write auto-renew.</td>
+          <td>Enables instant SailPass entitlement verification during VIP calls.</td>
+        </tr>
+        <tr>
+          <td>Voyage_Sailing__c</td>
+          <td>Public Read</td>
+          <td>Public Read</td>
+          <td>Read-Only for all; edited only by Revenue_Ops_Admin permission set.</td>
+          <td>Public Read via Cruise View &amp; Amex Portals (filtered by Pricebook).</td>
+          <td>Non-sensitive sailing schedules; Public Read avoids millions of share rows.</td>
+        </tr>
+        <tr>
+          <td>Case</td>
+          <td>Private</td>
+          <td>Private</td>
+          <td>Omni-Channel Queue routing (Amex VIP Desk vs. D2C vs. Shipboard).</td>
+          <td>Sharing Set (User.ContactId = Case.ContactId) Create/Read own tickets.</td>
+          <td>Keeps medical, billing, and onboard dispute cases strictly confidential.</td>
+        </tr>
+      </table>
+
+      <p>Deliverable A2: Experience Cloud Scale Strategy</p>
+
+      <li>Zero-Role B2C Scale: 1.2M+ Cruise View Portal guests use Customer Community (Login-Based) licenses with Person Accounts (1:1 Account-to-Contact) and Sharing Sets—creating zero UserRole rows and preventing parent Account skew.</li>
+
+      <li>Amex Agency Partitioning: 3,500 Amex Travel Advisors are partitioned across regional Amex branch accounts (e.g., Amex US East, Amex UK, Amex Centurion Desk) capped at &lt;500 advisors per branch to eliminate locking contention.</li>
+
+      <li>CDN Edge Offloading: Unauthenticated deck maps and Experience Deck promotional pages are served via Experience Cloud CDN (Akamai) so anonymous browsing never consumes Apex CPU or login pools.</li>
+
+      <p>Deliverable A3: Compliance &amp; Shield Encryption Blueprint</p>
+
+      <table>
+        <tr>
+          <td>Object</td>
+          <td>Field Name</td>
+          <td>Classification</td>
+          <td>Shield Encryption Scheme</td>
+          <td>Functional &amp; Compliance Justification</td>
+        </tr>
+        <tr>
+          <td>Account / Contact</td>
+          <td>Passport_Number__c</td>
+          <td>Maritime Border PII</td>
+          <td>Probabilistic (Case-Sensitive)</td>
+          <td>Maximum cryptographic randomness; decrypted on-screen only for Port Ops &amp; VIP Concierge.</td>
+        </tr>
+        <tr>
+          <td>Account / Contact</td>
+          <td>Government_ID_SSN__c</td>
+          <td>Identity PII</td>
+          <td>Probabilistic (Case-Sensitive)</td>
+          <td>Masked (***-**-1234) for standard D2C agents; BYOK tenant secret rotated every 90 days.</td>
+        </tr>
+        <tr>
+          <td>Account / Contact</td>
+          <td>PersonEmail &amp; Phone</td>
+          <td>Contact PII</td>
+          <td>Deterministic (Case-Insensitive)</td>
+          <td>Enables exact-match SOQL lookups &amp; duplicate detection during portal login while encrypted.</td>
+        </tr>
+        <tr>
+          <td>Account / Contact</td>
+          <td>Date_of_Birth__c</td>
+          <td>Age / Border PII</td>
+          <td>Deterministic (Exact)</td>
+          <td>Supports age verification rules (drinking/casino/SailPass) without full-table decryption.</td>
+        </tr>
+        <tr>
+          <td>Passenger_Manifest__c</td>
+          <td>Medical_Notes__c</td>
+          <td>Health / Dietary</td>
+          <td>Probabilistic (Case-Sensitive)</td>
+          <td>Viewable strictly by VIP_Concierge and Shipboard_Medical_Liaison permission sets.</td>
+        </tr>
+        <tr>
+          <td>Order / Payment__c</td>
+          <td>Amex_Token_Last4__c</td>
+          <td>Payment Reference</td>
+          <td>Deterministic (Exact)</td>
+          <td>Stores non-PCI gateway token &amp; last 4 digits only; raw PANs stay in Adyen/Stripe iframes.</td>
+        </tr>
+      </table>
+
+      <p>Audit &amp; Threat Detection: 10-year immutable Field Audit Trail retained on Account, Order, Contract, and Passenger_Manifest__c; Real-Time Event Monitoring blocks any export &gt;500 manifest rows and alerts SIEM on off-hours VIP snooping.</p>
+
+      <p>Pillar I — Integration Architecture Within the Enterprise</p>
+
+      <p>Deliverable I1: End-to-End Sequence Diagrams</p>
+
+      <p>All cross-system flows enforce strict sync vs. async boundaries: synchronous REST/GraphQL (&lt;1.5s) for physical cabin and Experience Deck locks, and asynchronous Platform Events / Kafka Pub/Sub for fulfillment and onboard telemetry.</p>
+
+      <p>Image_placeholder: integration-flow1.jpg</p>
+
+      <p>Figure I1: Sequence Flow 1 — Amex B2B2C Booking, Synchronous Cabin Lock &amp; Async Event Fan-Out</p>
+
+      <p>Image_placeholder: integration-flow2.jpg</p>
+
+      <p>Figure I2: Sequence Flow 2 — Cruise View Portal Mid-Voyage Experience Deck Upgrade &amp; NFC Wristband Sync</p>
+
+      <p>Deliverable I2: Error Handling &amp; Compensation Runbook (Distributed Sagas)</p>
+
+      <table>
+        <tr>
+          <td>Failure Scenario</td>
+          <td>What Succeeded</td>
+          <td>What Failed</td>
+          <td>Automated Compensating Action (Saga Rollback)</td>
+          <td>Fallback &amp; Escalation SLA</td>
+        </tr>
+        <tr>
+          <td>1. Payment Fails After Inventory Lock</td>
+          <td>Seaware CRS locked Stateroom #8042 (HLD-992).</td>
+          <td>Adyen/Stripe payment declined or timed out.</td>
+          <td>MuleSoft immediately calls DELETE /inventory/hold/HLD-992 in Seaware; cabin returns to pool within 2 seconds.</td>
+          <td>Guest sees friendly retry prompt on portal; zero orphan CRM records created.</td>
+        </tr>
+        <tr>
+          <td>2. Salesforce Order Fails After Payment &amp; Lock</td>
+          <td>Payment captured AND Seaware committed PNR-774.</td>
+          <td>Salesforce API returned 503 or UNABLE_TO_LOCK_ROW.</td>
+          <td>MuleSoft routes payload to Anypoint MQ DLQ with Idempotency-Key; retries with exponential backoff x5. Does NOT void cabin.</td>
+          <td>If unresolved after 15m, auto-creates high-priority Reconciliation Case for Revenue Ops; guest booking stays valid.</td>
+        </tr>
+        <tr>
+          <td>3. Seaware Commit Fails After Payment Capture</td>
+          <td>Payment captured AND Salesforce Order created.</td>
+          <td>Seaware timed out (last Experience Deck pass taken).</td>
+          <td>MuleSoft triggers automated payment void/refund via Adyen API; sets Order Status = Cancelled; fires Inventory_Conflict__e.</td>
+          <td>VIP Concierge receives Omni-Channel task within 5 mins to offer alternative deck slot or complimentary perk.</td>
+        </tr>
+        <tr>
+          <td>4. Shipboard VSAT Link Drops Mid-Voyage</td>
+          <td>Guest paid via Cruise View Portal on ship Wi-Fi.</td>
+          <td>Ship-to-shore satellite link dropped before cloud sync.</td>
+          <td>Shipboard Edge Gateway caches signed UUID Txn_Id locally, unlocks NFC wristband immediately, and replays when VSAT reconnects.</td>
+          <td>Zero guest friction onboard; replay deduplicates via Txn_Id external ID in Salesforce.</td>
+        </tr>
+      </table>
+
+      <p>Deliverable I3: API Governance &amp; Gateway Policy Spec</p>
+
+      <table>
+        <tr>
+          <td>API Consumer Tier</td>
+          <td>Client Systems</td>
+          <td>Rate Limit &amp; Spike Control</td>
+          <td>Caching Policy</td>
+          <td>Transport &amp; Crypto Security</td>
+        </tr>
+        <tr>
+          <td>Tier 1: Strategic B2B2C Partner</td>
+          <td>Amex Travel Portal &amp; Amex GDS</td>
+          <td>300 req/sec burst; 10,000 req/min sustained (429 + Retry-After).</td>
+          <td>Catalog cached 5m; live cabin availability 0s (no cache).</td>
+          <td>TLS 1.3 + Mutual TLS (mTLS) + OAuth 2.0 Token Exchange + HMAC-SHA256 webhooks.</td>
+        </tr>
+        <tr>
+          <td>Tier 2: Direct Guest Channels</td>
+          <td>D2C Web, Mobile &amp; Cruise View Portal</td>
+          <td>500 req/sec global burst; 30 req/min per-user anti-scraper throttle.</td>
+          <td>Deck maps &amp; SailPass tiers cached 15m at CDN/Gateway.</td>
+          <td>TLS 1.3 + OAuth 2.0 Auth Code + PKCE; 72-hr X-Idempotency-Key Object Store.</td>
+        </tr>
+        <tr>
+          <td>Tier 3: Shipboard Edge &amp; IoT</td>
+          <td>Shipboard POS &amp; Deck NFC Readers</td>
+          <td>1,000 events/sec via async Pub/Sub ingestion (bypasses REST limits).</td>
+          <td>Local ship edge manifest cache refreshed every 10m.</td>
+          <td>Device Certificate Pinning + Signed Edge Payload Queue.</td>
+        </tr>
+        <tr>
+          <td>Tier 4: Internal Fleet ERP</td>
+          <td>Seaware CRS &amp; SAP Bunkering/Grocery</td>
+          <td>100 req/sec dedicated lane; Bulk API 2.0 for nightly syncs.</td>
+          <td>No caching; strict event-driven delta syncs only.</td>
+          <td>mTLS + OAuth 2.0 JWT Bearer Flow + External Credentials vault.</td>
+        </tr>
+      </table>
+
+      <p>Pillar L — Lean Data Architecture Within &amp; Touching Salesforce</p>
+
+      <p>Deliverable L1: Canonical ERD &amp; Standard Object Justification</p>
+
+      <p>85% of Oceanic Horizon&#x27;s commercial data model uses standard Salesforce objects (Person Account, Business Account, Opportunity, Order, Contract for annual SailPass, Product2/Pricebook2), limiting custom objects strictly to Voyage_Sailing__c and Passenger_Manifest__c.</p>
+
+      <p>Image_placeholder: lean-data.jpg</p>
+
+      <p>Figure L1: Canonical Cruise Data Model (ERD) — Standard Objects First + Minimal Maritime Extensions</p>
+
+      <p>Deliverable L2: Skew Mitigation &amp; Large Data Volume (LDV) Indexing Plan</p>
+
+      <li>Account Skew Prevention (&lt;10,000 Rule): B2C guests use 1:1 Person Accounts (zero child-contact skew). Amex B2B2C bookings are partitioned across regional branch accounts capped at &lt;5,000 active Orders per branch account.</li>
+
+      <li>Ownership Skew Prevention: Automated D2C and Amex API bookings assign ownership via a round-robin pool of 25 regional queue/pod owners so no single User ID ever owns &gt;10,000 active records.</li>
+
+      <li>Lookup Skew Prevention: Passenger_Manifest__c uses a Lookup (not Master-Detail) to Voyage_Sailing__c, and passenger count rollups execute asynchronously every 5 minutes to prevent row locks during flash sales.</li>
+
+      <li>Custom Indexes &amp; Skinny Tables: Composite custom indexes on Order (Channel__c + Departure_Date__c) and Passenger_Manifest__c (Voyage_Sailing__c + Experience_Deck_Access__c), backed by Salesforce Skinny Tables on &gt;2M row tables.</li>
+
+      <p>Deliverable L3: Three-Tier Data Tiering &amp; Archiving Blueprint</p>
+
+      <table>
+        <tr>
+          <td>Storage Tier</td>
+          <td>Platform Technology</td>
+          <td>Retention Window</td>
+          <td>Data Scope</td>
+          <td>Access Pattern &amp; GDPR Governance</td>
+        </tr>
+        <tr>
+          <td>Tier 1: HOT DATA</td>
+          <td>Salesforce Core Objects (Account, Order, Contract, Manifest)</td>
+          <td>Upcoming Voyages + 18 Months Post-Disembarkation</td>
+          <td>Active bookings, Experience Deck passes, active SailPass contracts, open Cases.</td>
+          <td>Instant read/write in Lightning UI, Cruise View Portal &amp; Amex Portal.</td>
+        </tr>
+        <tr>
+          <td>Tier 2: WARM DATA</td>
+          <td>Salesforce Big Objects (Voyage_History__b, Audit_Trail__b)</td>
+          <td>18 Months to 5 Years Post-Voyage (10y Audit)</td>
+          <td>Completed past voyage summaries, cabin history, loyalty ledgers &amp; Shield Audit Trail.</td>
+          <td>Async SOQL &amp; lightweight &#x27;Past Voyages&#x27; LWC card on Guest 360.</td>
+        </tr>
+        <tr>
+          <td>Tier 3: COLD &amp; TELEMETRY</td>
+          <td>Salesforce Data Cloud + AWS S3 / Snowflake (OData 4.0)</td>
+          <td>5+ Years Cold Archive &amp; Real-Time Onboard Streams</td>
+          <td>50M+ annual shipboard POS receipts, dining/spa spend &amp; Deck NFC wristband scans.</td>
+          <td>Zero CRM storage consumed; virtualized via External Objects &amp; Data Cloud Related Lists; 72-hr automated GDPR erasure cascade.</td>
+        </tr>
+      </table>
+
+      <p>Pillar E — Environment Development &amp; Deployment Planning</p>
+
+      <p>Deliverable E1: Sandbox Topology &amp; Seeding Map</p>
+
+      <p>Image_placeholder: release-topology.jpg</p>
+
+      <p>Figure E1: 5-Tier Sandbox Promotion Pipeline, Data Masking &amp; Automated CI/CD Quality Gates</p>
+
+      <p>Deliverable E2: Modularity &amp; Branching Governance</p>
+
+      <li>4 Modular Unlocked Packages: Metadata is partitioned into 4 dependent Unlocked Packages: (1) oceanic-core-base, (2) oceanic-sales-pass, (3) oceanic-portals-exp, and (4) oceanic-int-erp—enabling three scrum pods to deploy independently without metadata collisions.</li>
+
+      <li>Trunk-Based Git &amp; Blocking PR Gates: Short-lived feature branches (&lt;5 days) merge into protected main via GitHub Actions enforcing PMD/ESLint static security scans, &gt;=85% Apex test coverage, and --dry-run validation against INT.</li>
+
+      <p>Deliverable E3: Weekend Cutover &amp; Rollback Runbook</p>
+
+      <table>
+        <tr>
+          <td>Cutover Window (EST)</td>
+          <td>Phase</td>
+          <td>Execution Action</td>
+          <td>Owner</td>
+          <td>Verification / Rollback Trigger</td>
+        </tr>
+        <tr>
+          <td>T - 24h (Fri 23:00)</td>
+          <td>Pre-Cutover Prep</td>
+          <td>Freeze UAT; run sf project deploy validate against PROD to pre-stage Quick Deploy artifact.</td>
+          <td>Release Manager</td>
+          <td>Validation ID confirmed (&gt;=88% coverage).</td>
+        </tr>
+        <tr>
+          <td>T + 00:00 (Sat 23:00)</td>
+          <td>1. Channel Buffer Mode</td>
+          <td>Enable maintenance banner on Cruise View &amp; Amex Portals; set MuleSoft Gateway to buffer inbound Amex GDS bookings in Anypoint MQ.</td>
+          <td>MuleSoft &amp; Portal Leads</td>
+          <td>Zero live writes hitting Salesforce; Amex bookings safely queued.</td>
+        </tr>
+        <tr>
+          <td>T + 00:30 (Sat 23:30)</td>
+          <td>2. Package Quick Deploy</td>
+          <td>Execute Quick Deploy of all 4 Unlocked Packages + Permission Sets &amp; Named Credentials.</td>
+          <td>DevOps Lead</td>
+          <td>All 4 packages Installed; rollback to prior package version on failure.</td>
+        </tr>
+        <tr>
+          <td>T + 01:30 (Sun 01:30)</td>
+          <td>3. Master &amp; Delta Load</td>
+          <td>Load Product2, D2C/Amex Pricebooks, Voyage_Sailing__c, and upsert open Orders/SailPass contracts via Bulk API 2.0.</td>
+          <td>Data Migration Lead</td>
+          <td>100% row count match vs. Seaware CRS; purge batch CSV IDs on skew/error.</td>
+        </tr>
+        <tr>
+          <td>T + 03:00 (Sun 03:00)</td>
+          <td>4. Integration Unfreeze</td>
+          <td>Drain buffered Amex GDS bookings from Anypoint MQ in order; re-enable Booking_Confirmed__e subscribers.</td>
+          <td>Integration Lead</td>
+          <td>All buffered bookings return 200 OK; Anypoint DLQ = 0.</td>
+        </tr>
+        <tr>
+          <td>T + 04:00 (Sun 04:00)</td>
+          <td>5. Canary Smoke &amp; Go-Live</td>
+          <td>Run synthetic tests: D2C Cruise booking, Cruise View Deck upgrade &amp; Amex Advisor SSO. Open portals at 05:00 EST.</td>
+          <td>QA &amp; Enterprise Architect</td>
+          <td>Formal Go/No-Go sign-off at 04:45 EST; rollback if &gt;2% CRS error rate.</td>
+        </tr>
+      </table>
+
+      <p>Pillar R — Review, Communicating &amp; Socializing Your Solution</p>
+
+      <p>Deliverable R1: Executive Architecture Deck (1-Pager View)</p>
+
+      <p>Image_placeholder: executive-onepager.jpg</p>
+
+      <p>Figure R1: Boardroom Executive Architecture One-Pager — Business KPIs, Target Pillars &amp; Delivery Roadmap</p>
+
+      <p>Deliverable R2: Architecture Decision Records (ADRs) &amp; Trade-Off Matrix</p>
+
+      <table>
+        <tr>
+          <td>ADR ID &amp; Area</td>
+          <td>Selected Option (Winner)</td>
+          <td>Rejected Alternative</td>
+          <td>Trade-Off Justification (Cost, Risk, Scale, Speed)</td>
+        </tr>
+        <tr>
+          <td>ADR-001: Org Topology</td>
+          <td>Single Global Org + Data Cloud</td>
+          <td>Multi-Org by Channel (D2C vs. Amex)</td>
+          <td>Preserves unified Golden Guest Profile across D2C, Amex &amp; SailPass; saves ~$450K/yr in duplicate middleware/licenses; channel isolation handled via Sharing Sets.</td>
+        </tr>
+        <tr>
+          <td>ADR-002: Portal Licensing</td>
+          <td>Customer Community (Login-Based) + Sharing Sets</td>
+          <td>Customer Community Plus (Role-Based)</td>
+          <td>Eliminates portal role explosion at 1.2M+ seasonal guests and cuts Experience Cloud spend by ~55%; co-traveler visibility handled via lightweight Apex Sharing.</td>
+        </tr>
+        <tr>
+          <td>ADR-003: Cabin &amp; Deck Inventory</td>
+          <td>External Master in Seaware CRS (Sync Lock)</td>
+          <td>Replicating live inventory in Salesforce</td>
+          <td>Prevents double-booking race conditions across Amex &amp; D2C; saves millions of daily API calls; mitigated by &lt;1.5s MuleSoft SLA &amp; Anypoint MQ buffering.</td>
+        </tr>
+        <tr>
+          <td>ADR-004: Shipboard Telemetry</td>
+          <td>Streaming Ingestion to Data Cloud + AWS</td>
+          <td>Storing POS/Deck scans in CRM objects</td>
+          <td>Prevents 50M+ annual rows from exhausting CRM storage ($100K+/yr savings) and eliminates row locks; surfaced virtually via Data Cloud Related Lists.</td>
+        </tr>
+        <tr>
+          <td>ADR-005: API Security</td>
+          <td>MuleSoft Gateway + mTLS + HMAC-SHA256</td>
+          <td>Direct Point-to-Point Apex Callouts</td>
+          <td>Centralizes 300 req/s Amex rate limits, 72-hr idempotency caching, and cryptographic signing; accelerates onboarding future travel partners by 50%.</td>
+        </tr>
+      </table>
+
+      <p>Deliverable R3: Executive Stakeholder Alignment Brief</p>
+
+      <table>
+        <tr>
+          <td>Stakeholder Persona</td>
+          <td>Primary Concerns</td>
+          <td>Tailored Architectural Message</td>
+          <td>SAILER Proof Point</td>
+        </tr>
+        <tr>
+          <td>Chief Financial Officer (CFO)</td>
+          <td>License bloat for 1.2M guests; CRM storage overages; ROI.</td>
+          <td>Pay per login for seasonal guests and API-only seats for integrations while offloading 50M+ shipboard scans to Data Cloud/AWS.</td>
+          <td>Deliverables S2 &amp; L3 cut 3-year TCO by 42% while driving +18% Deck upgrades.</td>
+        </tr>
+        <tr>
+          <td>Chief InfoSec Officer (CISO)</td>
+          <td>Passport/medical PII leaks; Amex API breaches; GDPR erasure.</td>
+          <td>Zero-trust security: Shield BYOK encryption on passports/medical notes, mTLS + HMAC on Amex APIs, and &gt;500-row export blocks.</td>
+          <td>Deliverables A1, A3 &amp; I3 satisfy GDPR, PCI-DSS &amp; CBP maritime rules.</td>
+        </tr>
+        <tr>
+          <td>VP of Guest Experience</td>
+          <td>Friction during mid-voyage Deck upgrades; split guest history.</td>
+          <td>One unified Guest 360 across Amex and D2C, plus 3-tap self-service Experience Deck upgrades on Cruise View Portal.</td>
+          <td>Deliverables S1 &amp; I1 deliver &lt;1.5s upgrades with instant NFC wristband sync.</td>
+        </tr>
+        <tr>
+          <td>VP of Marine &amp; Fleet Ops</td>
+          <td>Double-booked cabins; disruption to oil tanker &amp; grocery ships.</td>
+          <td>Salesforce never overrides Seaware cabin locks or interferes with SAP fuel/grocery supply ships; Saga rollbacks prevent oversells.</td>
+          <td>Deliverables S3 &amp; I2 enforce strict System-of-Record &amp; Saga boundaries.</td>
+        </tr>
+        <tr>
+          <td>Engineering &amp; Scrum Leads</td>
+          <td>Metadata collisions across pods; risky weekend go-lives.</td>
+          <td>Three pods build independently across 4 Unlocked Packages with automated PR gates and Anypoint MQ cutover buffering.</td>
+          <td>Deliverables E1–E3 guarantee zero-booking-loss weekend deployment.</td>
+        </tr>
+      </table>
+
+    </section>
+
+  </body>
+</html>
