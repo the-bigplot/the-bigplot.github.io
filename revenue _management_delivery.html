@@ -1,0 +1,3294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CP GRT Phase Pillar Tables — PLAN, GROW, RIPE &amp; TRADE</title>
+    <style>
+      :root {
+        --bg: #f6f8fb;
+        --surface: #ffffff;
+        --ink: #0f172a;
+        --border: #dbe3ee;
+        --head-bg: #0f172a;
+        --head-border: #1e293b;
+        --zebra: #f8fafc;
+        --hover: #eff6ff;
+        --code-bg: #eef2f7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 36px 40px 60px;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial,
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+
+      h2 {
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin: 36px 0 12px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      h2:first-of-type {
+        margin-top: 0;
+      }
+
+      .phase-pill {
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.9em;
+        font-weight: 700;
+        background: var(--code-bg);
+        color: var(--ink);
+        padding: 2px 8px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+      }
+
+      code {
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.86em;
+        background: var(--code-bg);
+        color: var(--ink);
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+        margin-bottom: 12px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+        min-width: 680px;
+      }
+
+      thead th {
+        background: var(--head-bg);
+        color: #ffffff;
+        text-align: left;
+        padding: 12px 16px;
+        font-weight: 600;
+        border-bottom: 2px solid var(--head-border);
+        vertical-align: top;
+      }
+
+      tbody td {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr:nth-child(even) td {
+        background: var(--zebra);
+      }
+
+      tbody tr:hover td {
+        background: var(--hover);
+      }
+
+      td:first-child {
+        width: 22%;
+        font-weight: 700;
+      }
+
+      td:nth-child(2) {
+        width: 20%;
+      }
+
+      td:nth-child(3) {
+        width: 31%;
+      }
+
+      td:nth-child(4) {
+        width: 27%;
+      }
+
+      /* Legend */
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        align-items: center;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 24px;
+        font-size: 0.88rem;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .pill {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      .pill-r {
+        background: var(--badge-r-bg);
+        color: var(--badge-r-fg);
+      }
+      .pill-a {
+        background: var(--badge-a-bg);
+        color: var(--badge-a-fg);
+      }
+      .pill-ar {
+        background: var(--badge-ar-bg);
+        color: var(--badge-ar-fg);
+      }
+      .pill-c {
+        background: var(--badge-c-bg);
+        color: var(--badge-c-fg);
+      }
+      .pill-i {
+        background: var(--badge-i-bg);
+        color: var(--badge-i-fg);
+      }
+
+      .phase-pill {
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.88em;
+        font-weight: 700;
+        background: var(--code-bg);
+        color: var(--ink);
+        padding: 2px 8px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+      }
+      .navbar {
+        background-color: transparent;
+        padding: 0 24px;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .brand {
+        color: #111827;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-decoration: none;
+      }
+
+      .navbar ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 24px;
+      }
+
+      .navbar a {
+        display: block;
+        color: #111827;
+        text-decoration: none;
+        padding: 16px 4px;
+        font-weight: 500;
+      }
+
+      .navbar ul a:hover,
+      .navbar ul a[aria-current="page"] {
+        color: #4b5563;
+        text-decoration: underline;
+        text-underline-offset: 6px;
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 20px 14px 40px;
+        }
+        h2 {
+          font-size: 1.25rem;
+        }
+      }
+      @media print {
+        body {
+          background: #ffffff;
+          padding: 0;
+        }
+        .table-wrap {
+          box-shadow: none;
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="#home" class="brand">Revenue Management Delivery</a>
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li>
+            <a href="#execution_framework" aria-current="page"
+              >Execution Framework</a
+            >
+          </li>
+          <li><a href="#pods_raci">Pods & RACI</a></li>
+          <li><a href="#ea_rm">EA & RM</a></li>
+          <li><a href="#cpq_to_RM">CPQ to RM</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="container">
+      <h1 id="execution_framework">Execution Framework</h1>
+      <h3>How CP GRT Plugs into BIG DARING PLOT</h3>
+      <p>
+        Whenever a project enters Pipeline phase of our BIG DARING PLOT
+        Framework for EA, CASE > PLAN > GROW > RIPE > TRADE execution frameworks
+        runs the delivery lifecycle while consuming architectural guardrails
+        from BIG DARING PLOT and feeding operational evidence and outcomes back
+        at every stage:
+      </p>
+      <section>
+        <h2 id="phase1">
+          Phase 1: Initiation &amp; Alignment — <code>CASE</code> (Week 1 | ~5%
+          Budget)
+        </h2>
+        <h3>Summary</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Focused On</th>
+                <th>Key Initiation Deliverables</th>
+                <th>Exit Criteria</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>C — Case &amp; Value Proposition</strong></td>
+                <td>Why do it, value potential &amp; viable paths</td>
+                <td>
+                  Executive/SME interviews, pain quantification, options eval,
+                  3–4 KPIs, risk register.
+                </td>
+                <td>
+                  Executive Sponsor validates value potential, options, and risk
+                  profile.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>A — Align Stakeholders &amp; Options</strong></td>
+                <td>Consensus on chosen path forward</td>
+                <td>
+                  Options playback, trade-off matrix, IT/InfoSec guardrail sync,
+                  Phase 1 vs. 2 scope.
+                </td>
+                <td>
+                  Sponsor, IT Leadership &amp; Business Leads agree before
+                  Charter drafting.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>S — Scope, Vision &amp; Charter</strong></td>
+                <td>Official charter &amp; Phase 1 boundaries</td>
+                <td>
+                  2–3 page Project Charter (Track 1/2/3 vs. Phase 2 Deferred).
+                </td>
+                <td>
+                  Formal Charter sign-off (zero execution spend committed yet).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>E — Estimated Budget &amp; ROI</strong></td>
+                <td>Financial guardrails, ROM &amp; ROI</td>
+                <td>
+                  ROM ($775.7K base + $116.4K 15% reserve + $270.6K Yr-1 SF
+                  licenses), FinOps ramp.
+                </td>
+                <td>
+                  Indicative ROI, ceiling, reserve &amp; license ramp approved
+                  to authorize <code>PLAN</code>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <br />
+        BIG DARING PLOT Touchpoints (Consumes & Feeds Back) - BIG:
+        <ul>
+          <li>B (Business Alignment & actors)</li>
+          <li>I (Inside/Outside scope)</li>
+          <li>G (Initial Governance guardrails)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 id="phase2">
+          Phase 2: Discovery &mdash; <span class="phase-pill">PLAN</span> (Weeks
+          2&ndash;4 | ~15% Budget)
+        </h2>
+        <h3>Summary</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Focused On</th>
+                <th>Key Discovery Deliverables</th>
+                <th>Exit Criteria</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>P &mdash; Perimeter Discovery</td>
+                <td>
+                  People &amp; process immersion, SOW/Charter reality check
+                  &amp; shared language
+                </td>
+                <td>
+                  10 Exec Alignment interviews, 3 department coffee chats,
+                  signed Order Forms collected, 30-min Terminology Sync &amp;
+                  8-stage Lead-to-RevRec glossary.
+                </td>
+                <td>
+                  All department coffee chats complete and 8-stage glossary
+                  ratified by Delivery Lead &amp; Dept Leads.
+                </td>
+              </tr>
+              <tr>
+                <td>L &mdash; Locked-In Core Discovery (100% Baselined)</td>
+                <td>
+                  Track 1 Predictive Core (Data Schema, Fulfillment,
+                  Billing/Tax, RevRec/GL, Asset Lifecycle)
+                </td>
+                <td>
+                  Track 1 Blueprint mapping Workstreams 1, 5, 6, 7, and 8 with
+                  technical &amp; accounting specs.
+                </td>
+                <td>
+                  Core Blueprint (<code>SalesTransactionContext</code>, DRO
+                  swimlanes, Tax/Billing, ERP GL mappings) signed off by Lead
+                  Architect, Controller &amp; IT.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  A &mdash; Agile / Modular Edge Discovery (80% + Sprint 0)
+                </td>
+                <td>
+                  3-track scope sorting, Sprint 0 shared contracts &amp; modular
+                  UX/AI baseline
+                </td>
+                <td>
+                  Workstreams 2, 3, 4, 9, and 10 baselined (80%); 5 Sprint 0
+                  shared contracts (<code>SalesTransactionContext</code>,
+                  Classifications, LegalEntity stubs, Canary SKUs, POB/GL table)
+                  built.
+                </td>
+                <td>
+                  Sprint 0 contracts built and Sprint 1 backlog prioritized by
+                  Product Owner &amp; Sales Ops.
+                </td>
+              </tr>
+              <tr>
+                <td>N &mdash; Numbers, Reserve &amp; Kickoff Gate</td>
+                <td>
+                  Bottom-up capacity, 3-track commercial caps &amp; phased
+                  license ramp
+                </td>
+                <td>
+                  10-FTE onshore/offshore staffing plan, 15% client-held
+                  reserve, legacy <code>SBQQ__</code>/Excel profiling, CI/CD
+                  &amp; sandbox setup.
+                </td>
+                <td>
+                  Kickoff Readiness Gate passed; data profiling active on Kanban
+                  board and sandboxes/CI/CD ready to authorize
+                  <code>GROW</code>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        BIG DARING PLOT Touchpoints (Consumes & Feeds Back) – DARING
+        <ul>
+          <li>D (Data & catalog rules)</li>
+          <li>A (Applications & AI placement)</li>
+          <li>N (Negotiating Risk & 15% reserve)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 id="phase3">
+          Phase 3: Execution &amp; Tracking &mdash;
+          <span class="phase-pill">GROW</span> (Weeks 5&ndash;16 | ~55% Budget)
+        </h2>
+        <h3>Summary</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Focused On</th>
+                <th>Key Execution Deliverables</th>
+                <th>Exit Criteria</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>G &mdash; Gated Core Build</td>
+                <td>Track 1 Predictive Financial Core (Gates 1&ndash;3)</td>
+                <td>
+                  Gate 1: <code>SalesTransactionContext</code>,
+                  <code>LegalEntity</code>, <code>ProductSellingModel</code>,
+                  Shield; Gate 2: DRO, <code>BillingPolicy</code>, Data 360
+                  usage, Tax/Pay; Gate 3: ASC 606 RevRec, POBs, SSP &amp; ERP/GL
+                  sync.
+                </td>
+                <td>
+                  Demo Gate 4 passed: Full Quote-to-GL &amp; RevRec waterfall
+                  reconciled on production SKUs with zero shortcuts on
+                  compliance.
+                </td>
+              </tr>
+              <tr>
+                <td>R &mdash; Rolling Feature Cycles</td>
+                <td>Track 2 Modular UX, Pricing &amp; AI (2-week sprints)</td>
+                <td>
+                  <code>Product2</code> catalog hierarchies, CML bundle rules,
+                  <code>ExpressionSet</code> Pricing Procedures,
+                  <code>DecisionTable</code>s, <code>RateCard</code>s, CLM
+                  templates, Portals &amp; Agentforce prompts.
+                </td>
+                <td>
+                  All 5 Day-2 lifecycle motions (upsell, downgrade, ramp, usage
+                  overage, cancel/renewal) proven live within dollar cap.
+                </td>
+              </tr>
+              <tr>
+                <td>O &mdash; Ongoing Kanban Flow</td>
+                <td>Track 3 Flow &amp; Ops Engine (WIP limits)</td>
+                <td>
+                  Legacy <code>SBQQ__</code>/Excel extraction &amp; cleansing,
+                  sandbox refreshes, DevOps/CI/CD deployments, permission sets
+                  &amp; 200+ shadow-pricing scripts.
+                </td>
+                <td>
+                  Pre-UAT gold environment locked; full-volume
+                  <code>SBQQ__</code> &rarr;
+                  <code>AssetStatePeriod</code> rehearsal complete and
+                  anti-pattern audit clean.
+                </td>
+              </tr>
+              <tr>
+                <td>W &mdash; Weekly Cadence &amp; Shock Absorption</td>
+                <td>Cross-track burn-rate, velocity &amp; scope governance</td>
+                <td>
+                  Weekly Friday executive sync, burn-rate tracking vs. 55%
+                  Execution budget, Demo Gate reviews &amp; prioritized Track 2
+                  backlog flexing.
+                </td>
+                <td>
+                  Scope shocks absorbed via Track 2 trade-offs with the 15%
+                  client-held reserve intact; ready to enter <code>RIPE</code>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        BIG DARING PLOT Touchpoints (Consumes & Feeds Back) – DARING
+        <ul>
+          <li>A (Core & Agentforce build)</li>
+          <li>R (Release Management & CI/CD)</li>
+          <li>D (Data prep & cleansing)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 id="phase4">
+          Phase 4: Testing &amp; Quality Gates &mdash;
+          <span class="phase-pill">RIPE</span> (Weeks 17&ndash;20 | ~15% Budget)
+        </h2>
+        <h3>Summary</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Focused On</th>
+                <th>Key Testing &amp; Validation Deliverables</th>
+                <th>Exit Criteria</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>R &mdash; Regression &amp; Performance</td>
+                <td>Track 2 Automated CI/CD &amp; quarter-end load</td>
+                <td>
+                  Nightly automated regression pack (API/UI) plus peak load
+                  tests (500-line quotes, Data 360 usage bursts, batch
+                  <code>InvoiceRun</code>s).
+                </td>
+                <td>
+                  &ge;99.5% automated regression pass rate;
+                  <code>SalesTransactionContext</code> APIs, DRO &amp; batch
+                  billing meet SLA latency.
+                </td>
+              </tr>
+              <tr>
+                <td>I &mdash; InfoSec &amp; AI Guardrails</td>
+                <td>Track 3 Agentforce guardrails, RBAC &amp; compliance</td>
+                <td>
+                  Adversarial prompt testing, FLS/Permission Set &amp; SOX SoD
+                  audits, PCI/TLS/mTLS &amp; OAuth integration security scans.
+                </td>
+                <td>
+                  Zero critical/high security vulnerabilities; 100% enforcement
+                  of
+                  <code>ProductQualification</code> and margin approval
+                  guardrails.
+                </td>
+              </tr>
+              <tr>
+                <td>P &mdash; Parity &amp; Feature Testing</td>
+                <td>Track 1 End-to-end SIT/UAT &amp; shadow pricing</td>
+                <td>
+                  Traceable SIT/UAT scripts across all classifications, 200+
+                  legacy <code>SBQQ__</code> quote shadow-pricing replay,
+                  Intentional Variance Log &amp; DRO fallout tests.
+                </td>
+                <td>
+                  100% P1/P2 test script execution; &ge;99.5% pricing parity
+                  (zero unexplained variances); 0 open Sev-1/Sev-2 defects.
+                </td>
+              </tr>
+              <tr>
+                <td>E &mdash; End-User &amp; Mandatory Sign-Offs</td>
+                <td>Track 4 Financial tie-out &amp; UAT exit governance</td>
+                <td>
+                  Penny-to-penny reconciliation (Billing, Tax, ASC 606 SSP
+                  waterfalls, ERP GL Debits == Credits) &amp; UAT Summary Report
+                  / waiver log.
+                </td>
+                <td>
+                  Formal written sign-off from Business UAT Leads, Deal Desk,
+                  Controller, Tax Lead &amp; InfoSec to enter
+                  <code>TRADE</code>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        BIG DARING PLOT Touchpoints (Consumes & Feeds Back) – BIG & DARING
+        <ul>
+          <li>G (Governance quality gates)</li>
+          <li>N (Negotiating Risk / SLA stress tests)</li>
+          <li>G (Gatekeeping / RBAC & AI red-teaming)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 id="phase5">
+          Phase 5: Cutover &amp; Ops &mdash;
+          <span class="phase-pill">TRADE</span> (Weeks 21&ndash;26 | ~10%
+          Budget)
+        </h2>
+        <h3>Summary</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Focused On</th>
+                <th>Key Cutover &amp; Closing Deliverables</th>
+                <th>Exit Criteria</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>T &mdash; Transition &amp; Cutover</td>
+                <td>
+                  Track 1 Production cutover &amp; dual-system co-existence
+                </td>
+                <td>
+                  Legacy <code>SBQQ__</code> freeze, gold metadata deploy,
+                  active contract ETL into <code>Asset</code> +
+                  <code>AssetStatePeriod</code>, Co-Existence routing &amp; live
+                  ERP/Tax/Pay activation.
+                </td>
+                <td>
+                  100% migrated ARR &amp; deferred revenue balance tie-out; zero
+                  duplicate billing or orphaned fulfillment orders.
+                </td>
+              </tr>
+              <tr>
+                <td>R &mdash; Rapid Hypercare</td>
+                <td>Track 2 Stabilization &amp; first close command</td>
+                <td>
+                  30-to-45-day Follow-the-Sun War Room monitoring live
+                  Quote-to-Cash, DRO queues, Data 360 usage, first Invoice Run
+                  &amp; first Month-End RevRec/GL Close.
+                </td>
+                <td>
+                  First full billing cycle &amp; month-end close signed off by
+                  Controller; zero open Sev-1/Sev-2 production defects.
+                </td>
+              </tr>
+              <tr>
+                <td>A &mdash; Adoption &amp; Day-2 Handover</td>
+                <td>Track 3 CoE enablement &amp; backlog transfer</td>
+                <td>
+                  Admin/CoE SOP playbooks (SKUs, <code>DecisionTable</code>s,
+                  <code>RateCard</code>s, DRO fallout), reverse-shadowing
+                  exercises &amp; prioritized Day-2 Fast-Follow Backlog.
+                </td>
+                <td>
+                  Client CoE passes reverse-shadowing certification; docs,
+                  permissions &amp; CI/CD pipelines transferred to internal
+                  admins.
+                </td>
+              </tr>
+              <tr>
+                <td>D &mdash; Delink Legacy</td>
+                <td>Cross-track legacy CPQ decommission advisory</td>
+                <td>
+                  Phased wave migration plan at renewal,
+                  <code>SBQQ__</code> cold-storage/Data 360 archival &amp;
+                  license termination roadmap.
+                </td>
+                <td>
+                  Clear timeline approved to strip legacy permissions and exit
+                  <code>SBQQ__</code>/Billing licenses prior to renewal notice
+                  deadlines.
+                </td>
+              </tr>
+              <tr>
+                <td>E &mdash; Evaluate Value</td>
+                <td>Cross-track KPI harvest &amp; project closure</td>
+                <td>
+                  30/60/90-Day Executive Value Scorecard (quote velocity,
+                  pricing latency, invoice accuracy, close cycle, DSO) vs.
+                  baseline.
+                </td>
+                <td>
+                  Formal Project Closure Certificate signed by Executive Sponsor
+                  and Value Scorecard accepted.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        BIG DARING PLOT Touchpoints (Consumes & Feeds Back) – PLOT
+        <ul>
+          <li>Lo (Lights On runbooks & CoE ops)</li>
+          <li>T (Technical Debt / retiring legacy packages)</li>
+        </ul>
+      </section>
+
+      <hr />
+      <!-- PART II -->
+      <h1 id="pods_raci">Teams/Pods and RACI</h1>
+      <section>
+        <!-- ONSHORE LEADERSHIP TEAM -->
+        <h2 id="onshore">
+          Onshore Leadership &amp; Functional Team &mdash; Role &amp; Phase
+          Summary
+        </h2>
+        <p class="subtitle">
+          Small onshore leadership team (3.0&ndash;3.5 FTE peak across 5 roles)
+          steering alignment, architecture, accounting guardrails, and offshore
+          pod execution from <code>CASE</code> through <code>TRADE</code>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 16%">Onshore Role</th>
+                <th style="width: 17%">Core Focus &amp; Peak FTE</th>
+                <th style="width: 12%">CASE (Wk 1)</th>
+                <th style="width: 13%">PLAN (Wks 2&ndash;4)</th>
+                <th style="width: 14%">GROW (Wks 5&ndash;16)</th>
+                <th style="width: 14%">RIPE (Wks 17&ndash;20)</th>
+                <th style="width: 14%">TRADE (Wks 21&ndash;26)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Lead ARM Architect</strong><br /><span class="subnote"
+                    >T1 [G]</span
+                  >
+                </td>
+                <td>
+                  <strong>Enterprise &amp; Context Architecture</strong
+                  ><br /><span class="subnote">0.5 FTE &bull; $195/hr</span>
+                </td>
+                <td>Aligns IT guardrails, options &amp; risk profile.</td>
+                <td>
+                  Owns Track 1 Blueprint (WS 1, 5, 6, 7, 8) &amp; Sprint 0
+                  schema lock.
+                </td>
+                <td>
+                  Runs Tue/Thu gate reviews, blocks anti-patterns, signs off
+                  <code>SalesTransactionContext</code>.
+                </td>
+                <td>
+                  Accountable for regression, load, AI guardrails &amp; RBAC/SOX
+                  audit.
+                </td>
+                <td>
+                  Chairs Go-Live bridge, signs off Cutover &amp; owns legacy
+                  <code>SBQQ__</code> exit plan.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Agentforce AI / CPQ Lead</strong><br /><span
+                    class="subnote"
+                    >T2 [R]</span
+                  >
+                </td>
+                <td>
+                  <strong>Catalog, Pricing, CLM &amp; AI</strong><br /><span
+                    class="subnote"
+                    >1.0 FTE &bull; $175/hr</span
+                  >
+                </td>
+                <td>Shapes commercial options &amp; Phase 1/2 scope.</td>
+                <td>
+                  Baselines Track 2 (WS 2, 3, 4, 9, 10) &amp; Sprint 1 backlog.
+                </td>
+                <td>
+                  Guides Pod A on bundles, <code>ExpressionSet</code>s, CLM
+                  &amp; Agentforce prompts.
+                </td>
+                <td>
+                  <em>Rolls off</em>
+                  <span class="subnote"
+                    >(covered by Onshore Func &amp; Pod A).</span
+                  >
+                </td>
+                <td><em>Rolls off.</em></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Billing / RevRec Lead</strong><br /><span
+                    class="subnote"
+                    >T1 [G]</span
+                  >
+                </td>
+                <td>
+                  <strong>Billing, Tax &amp; ASC 606</strong><br /><span
+                    class="subnote"
+                    >1.0 FTE &bull; $165/hr</span
+                  >
+                </td>
+                <td>Validates billing/close pain points &amp; KPIs.</td>
+                <td>
+                  Maps <code>BillingPolicy</code>, Tax, SSP &amp; ERP GL rules
+                  with Controller.
+                </td>
+                <td>
+                  Guides Pod C through Gate 2 (Billing/Tax) &amp; Gate 3
+                  (RevRec/GL).
+                </td>
+                <td>
+                  Leads statutory financial, tax &amp; GL tie-out with
+                  Controller.
+                </td>
+                <td>Guides first Invoice Run &amp; first Month-End Close.</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Engagement Delivery Lead</strong><br /><span
+                    class="subnote"
+                    >T3 [O/W]</span
+                  >
+                </td>
+                <td>
+                  <strong>Program Governance &amp; Scrum</strong><br /><span
+                    class="subnote"
+                    >0.5 FTE &bull; $165/hr</span
+                  >
+                </td>
+                <td>
+                  Runs <code>CASE</code> alignment, Charter, ROM &amp; FinOps
+                  ramp.
+                </td>
+                <td>
+                  Runs coffee chats, glossary, staffing plan &amp; Kickoff Gate.
+                </td>
+                <td>
+                  Facilitates Friday <code>[W]</code> burn-rate &amp; Track 2
+                  scope-flex sync.
+                </td>
+                <td>
+                  Coordinates UAT cadence, defect SLAs &amp; Go/No-Go readiness.
+                </td>
+                <td>
+                  Manages closure certificate &amp; 30/60/90-day KPI audit.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Product Owner / Functional</strong><br /><span
+                    class="subnote"
+                    >T2 [R]</span
+                  >
+                </td>
+                <td>
+                  <strong>Business Translation &amp; UAT</strong><br /><span
+                    class="subnote"
+                    >1.0 FTE &bull; $145/hr</span
+                  >
+                </td>
+                <td><em>Not active yet.</em></td>
+                <td>
+                  Prioritizes Sprint 1 backlog &amp; refines user stories.
+                </td>
+                <td>
+                  Leads Demo Gates 1&ndash;4 with business stakeholders &amp;
+                  Sales Ops.
+                </td>
+                <td>
+                  Accountable for SIT/UAT scripts, shadow-pricing log &amp; exit
+                  package.
+                </td>
+                <td>
+                  Runs CoE reverse-shadowing &amp; Day-2 backlog handover.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- POD SUMMARY -->
+        <h2 id="pods">
+          Offshore Delivery Pods (A&ndash;D) &mdash; Role &amp; Phase Summary
+        </h2>
+        <p class="subtitle">
+          Small, cross-functional offshore delivery units executing parallel
+          build, test, and go-live workstreams under the direction of the
+          Onshore Leadership Team above.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 13%">Pod</th>
+                <th style="width: 20%">Core Focus &amp; Peak FTE</th>
+                <th style="width: 14%">PLAN (Wks 2&ndash;4)</th>
+                <th style="width: 19%">GROW (Wks 5&ndash;16)</th>
+                <th style="width: 17%">RIPE (Wks 17&ndash;20)</th>
+                <th style="width: 17%">TRADE (Wks 21&ndash;26)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Pod A</strong><br /><span class="subnote"
+                    >Cat / Price</span
+                  >
+                </td>
+                <td>
+                  <strong>Catalog, Pricing &amp; CLM Builders</strong
+                  ><br /><span class="subnote">Offshore &mdash; 1.0 FTE</span>
+                </td>
+                <td>Track 2 backlog sizing (WS 2, 3, 4, 9, 10).</td>
+                <td>
+                  Builds <code>Product2</code> hierarchies, CML rules,
+                  <code>ExpressionSet</code>s, <code>DecisionTable</code>s,
+                  <code>RateCard</code>s, <code>DocumentTemplate</code>s &amp;
+                  Agentforce prompts (<code>[R]</code>).
+                </td>
+                <td>
+                  Fixes SIT/UAT defects, resolves shadow-pricing variances, and
+                  tunes Agentforce AI rules.
+                </td>
+                <td>
+                  Supports Hypercare triage and delivers CoE runbooks / reverse
+                  shadowing for Catalog &amp; Pricing.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Pod B</strong><br /><span class="subnote"
+                    >DRO / Int</span
+                  >
+                </td>
+                <td>
+                  <strong>DRO &amp; Integration Engineers</strong><br /><span
+                    class="subnote"
+                    >Offshore &mdash; 2.0 FTE</span
+                  >
+                </td>
+                <td>Track 2 backlog sizing.</td>
+                <td>
+                  Builds <code>ProductFulfillmentDecompRule</code>,
+                  <code>FulfillmentScenario</code> swimlanes, MuleSoft/Apex ERP
+                  callouts &amp; GL journal pipelines (<code>[G]</code>).
+                </td>
+                <td>
+                  Fixes SIT/UAT defects, runs peak volume/batch load tests,
+                  validates API security, and supports GL pipeline tie-out.
+                </td>
+                <td>
+                  Supports Co-Existence routing, Hypercare triage, first close
+                  GL checks, and CoE handover.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Pod C</strong><br /><span class="subnote"
+                    >Bill / Rev</span
+                  >
+                </td>
+                <td>
+                  <strong>Billing, Data 360 &amp; RevRec Configurators</strong
+                  ><br /><span class="subnote">Offshore &mdash; 1.0 FTE</span>
+                </td>
+                <td>
+                  Track 2 backlog sizing and builds Sprint 0&rsquo;s 3&ndash;5
+                  Canary SKUs.
+                </td>
+                <td>
+                  Configures <code>BillingPolicy</code>,
+                  <code>BillingTreatment</code>, Data 360 usage ingestion,
+                  Tax/Pay connectors,
+                  <code>RevenueRecognitionPolicy</code> &amp; SSP tables
+                  (<code>[G]</code>).
+                </td>
+                <td>
+                  Fixes SIT/UAT defects, runs peak batch billing load tests, and
+                  executes statutory financial, tax &amp; GL tie-out.
+                </td>
+                <td>
+                  Executes migrated ARR tie-out, Hypercare triage, first
+                  production Invoice Run &amp; Month-End Close, and CoE
+                  handover.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Pod D</strong><br /><span class="subnote"
+                    >Ops / Data &amp; QA / Sec</span
+                  >
+                </td>
+                <td>
+                  <strong>Flow, Data Migration &amp; DevOps Engine</strong
+                  ><br /><span class="subnote"
+                    >Offshore &mdash; 2.0 FTE (+1.0 QA Wave 2 / 2.0 QA
+                    RIPE)</span
+                  >
+                </td>
+                <td>
+                  Stands up Dev/QA sandboxes, Git/CI/CD branching, Kanban WIP
+                  board, and profiles legacy <code>SBQQ__</code> data.
+                </td>
+                <td>
+                  Runs pull-based Kanban (<code>[O]</code>), legacy
+                  <code>SBQQ__</code> cleansing &amp;
+                  <code>AssetStatePeriod</code> ETL, sandbox refreshes, CI/CD
+                  &amp; 200+ shadow-pricing scripts.
+                </td>
+                <td>
+                  Builds/runs SIT/UAT scripts, automated shadow pricing, nightly
+                  CI/CD regression suite, load tests, AI guardrail suite &amp;
+                  RBAC/SOX scans.
+                </td>
+                <td>
+                  Runs Cutover production deploy &amp; active
+                  <code>AssetStatePeriod</code> ETL, Hypercare triage, CoE
+                  handover, and legacy <code>SBQQ__</code> archival.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong
+            >Note on Phase 1 (<code>CASE</code>) &amp; Pod D Labeling:</strong
+          >
+          Pods A&ndash;D are intentionally excluded from Phase 1
+          (<code>CASE</code>) because Week 1 uses discovery leads only (0
+          QA/builders) before committing execution budget. During Phase 4
+          (<code>RIPE</code>), Pod D is labeled
+          <strong><code>Pod D (QA/Sec)</code></strong> because QA capacity peaks
+          at 2.0 FTE to drive automated regression, load, and security testing.
+        </div>
+
+        <!-- PM NUMBERS DEPENDENCIES -->
+        <h2 id="pm-deps">
+          PM Dependencies to Get, Review &amp; Finalize the Numbers
+        </h2>
+        <p class="subtitle">
+          The Engagement Delivery Lead (PM) owns assembling the estimate,
+          staffing ramp, and commercial guardrails (<code>[E]</code> in
+          <code>CASE</code> and <code>[N]</code> in <code>PLAN</code>), relying
+          on these three groups to gather inputs, stress-test assumptions, and
+          sign off.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%">Stage</th>
+                <th style="width: 28%">Who the PM Depends On</th>
+                <th style="width: 48%">What They Provide / Own</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="4">
+                  <strong>1. Get the Inputs</strong><br /><span class="subnote"
+                    >Effort, Sizing &amp; Baselines</span
+                  >
+                </td>
+                <td>
+                  <strong>Lead ARM Architect</strong><br /><span class="subnote"
+                    >T1 [G]</span
+                  >
+                </td>
+                <td>
+                  Technical complexity, integration count (ERP/tax/payment),
+                  Context/DRO scope, and realistic hours for Track 1 &amp; Pod
+                  B/D.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Agentforce AI / CPQ Lead</strong>
+                  <span class="subnote">(T2 [R])</span> &amp;
+                  <strong>Billing / RevRec Lead</strong>
+                  <span class="subnote">(T1 [G])</span>
+                </td>
+                <td>
+                  Effort estimates for Catalog/Pricing/CLM/AI (WS 2, 3, 4, 9,
+                  10) and Billing/Tax/ASC 606 (WS 6, 7), plus the
+                  <strong>$450K/yr</strong> leakage/capacity and
+                  <strong>$180K/yr</strong> cost-of-inaction baselines.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Pods A&ndash;D</strong><br /><span class="subnote"
+                    >Offshore</span
+                  >
+                </td>
+                <td>
+                  Bottom-up backlog sizing in <code>PLAN</code> (validating
+                  story effort and confirming the
+                  <strong>7,240-hour / 10.0 peak FTE</strong> ramp across
+                  <code>GROW</code>, <code>RIPE</code>, and <code>TRADE</code>).
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Salesforce AE &amp; Procurement / FinOps Lead</strong>
+                </td>
+                <td>
+                  User license counts, tier pricing, Data 360 / Agentforce Flex
+                  Credit sizing, and the <strong>20% &rarr; 100%</strong> Year-1
+                  phased license ramp (<strong>$270.6K</strong>).
+                </td>
+              </tr>
+              <tr>
+                <td rowspan="3">
+                  <strong>2. Review &amp; Stress-Test</strong><br /><span
+                    class="subnote"
+                    >Reality Check</span
+                  >
+                </td>
+                <td><strong>Partner Practice / Resource Manager</strong></td>
+                <td>
+                  Rate card accuracy ($55&ndash;$195/hr,
+                  <strong>~$107.14/hr</strong> blended), offshore availability,
+                  and confirmation that the 3-track commercial caps hold.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>CIO / VP of IT &amp; Platform Owner</strong></td>
+                <td>
+                  Sandbox counts, CI/CD tooling costs, InfoSec/Shield effort,
+                  and internal IT bandwidth commitments.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Corporate Controller &amp; Tax Lead</strong></td>
+                <td>
+                  Validates the financial close/ASC 606 benefit assumptions and
+                  confirms the
+                  <strong>15% contingency reserve ($116,355)</strong> is sized
+                  appropriately for ERP/tax risk.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>3. Finalize &amp; Approve</strong><br /><span
+                    class="subnote"
+                    >Sign-Off</span
+                  >
+                </td>
+                <td>
+                  <strong>Executive Sponsor</strong><br /><span class="subnote"
+                    >(and <strong>CFO / Finance</strong>)</span
+                  >
+                </td>
+                <td>
+                  Final <span class="pill pill-a">A</span>
+                  <strong>(Accountable)</strong> sign-off on the
+                  <strong>$775,700</strong> base services ceiling,
+                  <strong>$116,355</strong> client-held reserve,
+                  <strong>$270.6K</strong> license schedule, and indicative ROI
+                  (~8-month payback) to authorize <code>PLAN</code> and
+                  <code>GROW</code>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PHASE 1: CASE -->
+        <h2 id="case">
+          Phase 1: Initiation &amp; Alignment &mdash;
+          <span class="phase-pill">CASE</span> (Week 1 | ~5% Budget)
+        </h2>
+        <p class="subtitle">
+          Phase 0 RACI &mdash; Discovery leads only; secures Charter sign-off
+          and budget guardrails before execution starts.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 36%">
+                  Initiation Deliverable (Phase 0 RACI)
+                </th>
+                <th class="center">Delivery Lead</th>
+                <th class="center">ARM Architect</th>
+                <th class="center">Functional Leads</th>
+                <th class="center">Sponsor &amp; IT Lead</th>
+                <th class="center">Business SMEs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>[C] Business Case, Value Prop &amp; Options</strong>
+                </td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>[A] Stakeholder &amp; Options Alignment</strong>
+                </td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>[S] Project Charter &amp; Phase 1/2 Scope</strong>
+                </td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >[E] ROM Estimate, Indicative ROI &amp; Guardrails</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-ar">A / R</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PHASE 2: PLAN -->
+        <h2 id="plan">
+          Phase 2: Discovery &mdash; <span class="phase-pill">PLAN</span> (Weeks
+          2&ndash;4 | ~15% Budget)
+        </h2>
+        <p class="subtitle">
+          Locks Track 1 Core Blueprint, baselines 80% of Track 2, builds Sprint
+          0 shared contracts, and stands up Track 3 data profiling &amp; CI/CD.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 30%">PLAN Deliverable</th>
+                <th class="center">ARM Architect</th>
+                <th class="center">Functional Leads</th>
+                <th class="center">Delivery Lead</th>
+                <th class="center">Pods A, B, C</th>
+                <th class="center">Pod D (Data/Ops)</th>
+                <th class="center">Client Leads / IT</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>[P] Coffee Chats, Order Forms &amp; Glossary</strong>
+                </td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-ar">A / R</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>[L] Track 1 Blueprint (WS 1, 5, 6, 7, 8)</strong>
+                </td>
+                <td class="center"><span class="pill pill-ar">A / R</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-a">A</span><br /><span class="subnote"
+                    >(IT &amp; Ctrl)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >[A] Track 2 Backlog Baseline (WS 2, 3, 4, 9, 10)</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-ar">A / R</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(Sizing)</span
+                  >
+                </td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-a">A</span><br /><span class="subnote"
+                    >(Sales/Legal)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >[A] Sprint 0 Shared Contracts &amp; Canary SKUs</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(Pod C)</span
+                  >
+                </td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(Sandboxes)</span
+                  >
+                </td>
+                <td class="center">
+                  <span class="pill pill-c">C</span><br /><span class="subnote"
+                    >(IT Arch)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>[N] Staffing Plan, Caps &amp; FinOps Ramp</strong>
+                </td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-ar">A / R</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-a">A</span><br /><span class="subnote"
+                    >(Sponsor)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>[N] Legacy Data Profiling &amp; CI/CD Setup</strong>
+                </td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center">
+                  <span class="pill pill-c">C</span><br /><span class="subnote"
+                    >(Data Owners)</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PHASE 3: GROW -->
+        <h2 id="grow">
+          Phase 3: Execution &amp; Tracking &mdash;
+          <span class="phase-pill">GROW</span> (Weeks 5&ndash;16 | ~55% Budget)
+        </h2>
+        <p class="subtitle">
+          <strong>Operating Rhythm:</strong> Daily 15-min Follow-the-Sun
+          hand-off (8:30 AM EST / 6:00 PM IST) &bull; Twice-weekly Architectural
+          Gate Review (Tue/Thu) &bull; Weekly Executive
+          <code>[W]</code> Governance &amp; Shock-Absorption Sync (Fri).
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 28%">
+                  Track &amp; Workstream Deliverable (Phase 3 RACI)
+                </th>
+                <th class="center">Onshore Arch</th>
+                <th class="center">Onshore Func</th>
+                <th class="center">
+                  Pod A<br /><span style="font-weight: 400; font-size: 0.78em"
+                    >(Cat/Price)</span
+                  >
+                </th>
+                <th class="center">
+                  Pod B<br /><span style="font-weight: 400; font-size: 0.78em"
+                    >(DRO/Int)</span
+                  >
+                </th>
+                <th class="center">
+                  Pod C<br /><span style="font-weight: 400; font-size: 0.78em"
+                    >(Bill/Rev)</span
+                  >
+                </th>
+                <th class="center">
+                  Pod D<br /><span style="font-weight: 400; font-size: 0.78em"
+                    >(Ops/Data)</span
+                  >
+                </th>
+                <th class="center">Client Sponsor / Ctrl</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong
+                    >Track 1 ([G]): Context Schema &amp; Shared
+                    Contracts</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-ar">A / R</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >Track 1 ([G]): DRO Decomposition &amp; ERP
+                    Provisioning</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >Track 1 ([G]): Billing Policies, Usage Rating &amp;
+                    Tax/Pay</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-c">C</span><br /><span class="subnote"
+                    >(Tax/AR)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >Track 1 ([G]): ASC 606 RevRec, SSP &amp; GL Sync</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-a">A</span><br /><span class="subnote"
+                    >(Controller)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >Track 2 ([R]): <code>Product2</code> Catalog &amp; CML
+                    Bundles</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-c">C</span><br /><span class="subnote"
+                    >(Prod Ops)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >Track 2 ([R]): Pricing (<code>ExpressionSet</code>) &amp;
+                    Rate Cards</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-c">C</span><br /><span class="subnote"
+                    >(Deal Desk)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >Track 2 ([R]): CLM Templates, Clauses &amp; AI
+                    Prompts</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-c">C</span><br /><span class="subnote"
+                    >(Legal)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >Track 3 ([O]): Legacy <code>SBQQ__</code> Cleansing &amp;
+                    Asset ETL</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-ar">A / R</span></td>
+                <td class="center">
+                  <span class="pill pill-c">C</span><br /><span class="subnote"
+                    >(Data)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >Track 3 ([O]): CI/CD Pipelines, Sandbox &amp;
+                    Security</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >Cross-Track ([W]): Scope Flexing &amp; Contingency</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-a">A</span><br /><span class="subnote"
+                    >(Sponsor)</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PHASE 4: RIPE -->
+        <h2 id="ripe">
+          Phase 4: Testing &amp; Quality Gates &mdash;
+          <span class="phase-pill">RIPE</span> (Weeks 17&ndash;20 | ~15% Budget)
+        </h2>
+        <p class="subtitle">
+          Pure quality &amp; risk gate covering automated regression, peak load,
+          InfoSec/AI guardrails, shadow pricing parity, and financial tie-out
+          sign-off.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 28%">RIPE Deliverable (Phase 4 RACI)</th>
+                <th class="center">Onshore Arch</th>
+                <th class="center">Onshore Func</th>
+                <th class="center">Pod A</th>
+                <th class="center">Pod B</th>
+                <th class="center">Pod C</th>
+                <th class="center">
+                  Pod D<br /><span style="font-weight: 400; font-size: 0.78em"
+                    >(QA/Sec)</span
+                  >
+                </th>
+                <th class="center">Client Business / Ctrl</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong
+                    >[P] SIT/UAT Test Scripts &amp; Defect Resolution</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(Fix)</span
+                  >
+                </td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(Fix)</span
+                  >
+                </td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(Fix)</span
+                  >
+                </td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(Scripts)</span
+                  >
+                </td>
+                <td class="center">
+                  <span class="pill pill-c">C</span><br /><span class="subnote"
+                    >(UAT)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td><strong>[P] Shadow Pricing &amp; Variance Log</strong></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(Fix)</span
+                  >
+                </td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(Auto)</span
+                  >
+                </td>
+                <td class="center">
+                  <span class="pill pill-a">A</span><br /><span class="subnote"
+                    >(Deal Desk)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td><strong>[R] Automated CI/CD Regression Suite</strong></td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >[R] Peak Volume &amp; Batch Performance Testing</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >[I] Agentforce AI Guardrail &amp; Prompt Testing</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(Rules)</span
+                  >
+                </td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(Suite)</span
+                  >
+                </td>
+                <td class="center">
+                  <span class="pill pill-c">C</span><br /><span class="subnote"
+                    >(Sales Ops/Legal)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >[I] RBAC, SOX &amp; Integration Security Audit</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(API)</span
+                  >
+                </td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(Scan)</span
+                  >
+                </td>
+                <td class="center">
+                  <span class="pill pill-a">A</span><br /><span class="subnote"
+                    >(InfoSec)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>[E] Statutory Financial, Tax &amp; GL Tie-Out</strong>
+                </td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(GL)</span
+                  >
+                </td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center">
+                  <span class="pill pill-a">A</span><br /><span class="subnote"
+                    >(Ctrl &amp; Tax)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>[E] UAT Exit &amp; Phase 4 Mandatory Sign-Off</strong>
+                </td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(Pkg)</span
+                  >
+                </td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-c">C</span><br /><span class="subnote"
+                    >(Metrics)</span
+                  >
+                </td>
+                <td class="center">
+                  <span class="pill pill-a">A</span><br /><span class="subnote"
+                    >(Sponsor)</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PHASE 5: TRADE -->
+        <h2 id="trade">
+          Phase 5: Cutover &amp; Ops &mdash;
+          <span class="phase-pill">TRADE</span> (Weeks 21&ndash;26 | ~10%
+          Budget)
+        </h2>
+        <p class="subtitle">
+          Executes production cutover, co-existence routing, Hypercare War Room,
+          first close, Day-2 CoE handover, legacy CPQ exit, and KPI evaluation.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 28%">TRADE Deliverable (Phase 5 RACI)</th>
+                <th class="center">Onshore Arch</th>
+                <th class="center">Onshore Func</th>
+                <th class="center">Pod A</th>
+                <th class="center">Pod B</th>
+                <th class="center">Pod C</th>
+                <th class="center">Pod D</th>
+                <th class="center">Client CoE / Sponsor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong
+                    >[T] Cutover Runbook &amp; Active Asset Migration</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center">
+                  <span class="pill pill-c">C</span><br /><span class="subnote"
+                    >(IT/Data)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >[T] Co-Existence Routing &amp; Migrated ARR Tie-Out</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center">
+                  <span class="pill pill-a">A</span><br /><span class="subnote"
+                    >(Ctrl/Sponsor)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >[R] Hypercare War Room &amp; Follow-the-Sun Triage</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center">
+                  <span class="pill pill-c">C</span><br /><span class="subnote"
+                    >(Ops)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >[R] First Production Billing Run &amp; Month-End
+                    Close</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-a">A</span><br /><span class="subnote"
+                    >(Controller)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >[A] CoE Runbooks, Reverse Shadowing &amp; Backlog</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-a">A</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center">
+                  <span class="pill pill-ar">A / R</span><br /><span
+                    class="subnote"
+                    >(CoE)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >[D] Legacy <code>SBQQ__</code> Decommission &amp; Exit
+                    Plan</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-ar">A / R</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center">
+                  <span class="pill pill-r">R</span><br /><span class="subnote"
+                    >(Archive)</span
+                  >
+                </td>
+                <td class="center">
+                  <span class="pill pill-a">A</span><br /><span class="subnote"
+                    >(CIO/Proc)</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >[E] 30/60/90-Day Value Scorecard &amp; KPI Audit</strong
+                  >
+                </td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-r">R</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-i">I</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center"><span class="pill pill-c">C</span></td>
+                <td class="center">
+                  <span class="pill pill-a">A</span><br /><span class="subnote"
+                    >(Sponsor)</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <hr />
+
+      <!--  BIG DARING PLOT - Revenue Management -->
+      <h1 id="ea_rm">BIG DARING PLOT - Revenue Management</h1>
+
+      <section id="ws-ta-1" class="card">
+        <h3>WS-TA 1: Org Strategy, Licensing &amp; Consumption Governance</h3>
+        <p>
+          <strong>Core Scope:</strong> Multi-org vs. single-org topology,
+          Hyperforce data residency, Revenue Management/Data 360/Agentforce
+          license &amp; Flex Credit sizing, governor limits.<br />
+          <strong>Invite:</strong> Enterprise Architect, Salesforce Platform
+          Owner, Procurement / FinOps Lead, Solution Architects.<br />
+          <strong>Artifacts:</strong> Current Salesforce org landscape diagram,
+          Hyperforce region map, license entitlement table (Company
+          Information), projected transaction volume forecasts.
+        </p>
+        <ul>
+          <li>
+            <strong
+              >Single-Org vs. Multi-Org Topology &amp; Hyperforce
+              Residency:</strong
+            >
+            Org boundary analysis (existing global CRM vs. regional hub);
+            Hyperforce regions (US, EU, UK, India, Australia, Japan) for
+            GDPR/HIPAA/FedRAMP; Sandbox topology (Dev, Dev Pro, Partial, Full
+            Copy).
+          </li>
+          <li>
+            <strong>License Sizing &amp; Consumption Credit Governance:</strong>
+            Full Quoting/CLM vs. read-only Asset/Billing vs. Partner Experience
+            Cloud licenses; Data 360 credits &amp; Agentforce Flex Credit
+            budgeting; governor limits (e.g., 50 vs. 2,500 lines/quote, peak
+            quarter-end concurrency).
+          </li>
+          <li>
+            <strong>Deliverables:</strong> Org &amp; Sandbox Topology Blueprint;
+            License &amp; Consumption Credit Forecast Model.
+          </li>
+        </ul>
+      </section>
+
+      <section id="ws-ta-2" class="card">
+        <h3>
+          WS-TA 2: Context Service &amp; Canonical Data Schema Engineering
+        </h3>
+        <p>
+          <strong>Core Scope:</strong> Extending
+          <code>SalesTransactionContext</code>, designing
+          <code>ContextMapping</code> across Quote/Order/Asset/JSON, LDV
+          indexing, custom field governance.<br />
+          <strong>Invite:</strong> Lead Revenue Management Technical Architect,
+          Salesforce Data Architect, Core CRM Tech Lead.<br />
+          <strong>Artifacts:</strong> Standard
+          <code>SalesTransactionContext</code> schema tree, 3-Bucket Storage
+          Matrix, existing CRM ERD, ERP order payload specs.
+        </p>
+        <ul>
+          <li>
+            <strong
+              >Canonical Context Tree Extension
+              (<code>ContextDefinition</code>):</strong
+            >
+            Node &amp; attribute extensions on <code>SalesTransaction</code> /
+            <code>SalesTransactionItem</code>; Context Tag standardization;
+            <code>ContextDefinitionVersion</code> effective date governance.
+          </li>
+          <li>
+            <strong
+              >Cross-Lifecycle <code>ContextMapping</code> &amp; 3-Bucket
+              Storage:</strong
+            >
+            Bucket 1 physical bi-directional mappings (Quote &rarr; Order &rarr;
+            Asset &rarr; Billing); Bucket 2 dynamic
+            <code>AttributeDefinition</code> engine; Bucket 3 transient
+            in-memory Account/Contract/Data 360 DMO hydration.
+          </li>
+          <li>
+            <strong>LDV &amp; Indexing Strategy:</strong> 5M+ record table
+            governance (<code>OrderItem</code>, <code>AssetStatePeriod</code>,
+            <code>AssetAction</code>, <code>UsageSummary</code>,
+            <code>InvoiceLine</code>, <code>FulfillmentStep</code>);
+            deterministic selective indexes, skinny tables, and archiving
+            thresholds.
+          </li>
+          <li>
+            <strong>Deliverables:</strong> Extended
+            <code>SalesTransactionContext</code> Spec; 3-Bucket Data Dictionary
+            &amp; Lifecycle Mapping Matrix; LDV Indexing &amp; Data Retention
+            Architecture.
+          </li>
+        </ul>
+      </section>
+
+      <section id="ws-ta-3" class="card">
+        <h3>
+          WS-TA 3: Integration Backbone, Headless APIs &amp; ERP Handshake
+        </h3>
+        <p>
+          <strong>Core Scope:</strong> Headless Business Process APIs
+          (<code>calculatePrice</code>, <code>placeOrder</code>,
+          <code>initiateAmendment</code>), MuleSoft/Platform Events, ERP GL
+          &amp; provisioning contracts.<br />
+          <strong>Invite:</strong> Enterprise Integration Architect, MuleSoft /
+          Middleware Lead, ERP Architect (SAP / NetSuite / Workday), External
+          Tax &amp; Payment Leads.
+        </p>
+        <ul>
+          <li>
+            <strong>Headless Revenue APIs &amp; Omnichannel Gateways:</strong>
+            External API consumers (e-commerce, partner portal, mobile,
+            in-product UI); JSON-to-Context Mapping (&lt;500ms SLA without dummy
+            Quote records); rate limiting &amp; Platform Cache.
+          </li>
+          <li>
+            <strong
+              >Asynchronous DRO Provisioning &amp; Event-Driven
+              Orchestration:</strong
+            >
+            Callout &amp; Pause handshake via Platform Events; idempotency keys
+            (<code>OrderItemId + FulfillmentStepId</code>); dead-letter &amp;
+            fallout recovery.
+          </li>
+          <li>
+            <strong>ERP Financial Sync, Tax &amp; Payment Connectors:</strong>
+            CRM-to-ERP System-of-Record boundary (SAP, NetSuite, Workday);
+            real-time tax (Avalara, Vertex, ONESOURCE) and payment adapters
+            (Stripe, Adyen).
+          </li>
+          <li>
+            <strong>Deliverables:</strong> Headless API &amp; JSON Context
+            Contract Spec; Event-Driven Provisioning &amp; Idempotency Spec;
+            CRM-to-ERP, Tax &amp; Payment ICD.
+          </li>
+        </ul>
+      </section>
+
+      <section id="ws-ta-4" class="card">
+        <h3>WS-TA 4: Data 360 &amp; Telemetry Pipelines</h3>
+        <p>
+          <strong>Core Scope:</strong> Zero-copy federation
+          (Snowflake/Databricks/BigQuery), DLO ingestion, Streaming Transforms,
+          Calculated Insights, Vector RAG indexing.<br />
+          <strong>Invite:</strong> Data 360 Architect, Data Engineering Lead,
+          Billing Ops Lead, AI / Knowledge Lead.
+        </p>
+        <ul>
+          <li>
+            <strong
+              >High-Volume Usage Ingestion &amp; Zero-Copy Federation:</strong
+            >
+            Zero-Copy vs. streaming DLO ingestion; deduplication event keys
+            &amp; late-arriving grace period past month-end.
+          </li>
+          <li>
+            <strong>Usage Aggregation &amp; Billing Rating Handshake:</strong>
+            Calculated Insights / Batch Transforms &rarr;
+            <code>UsageEntitlement</code> / <code>UsageSummary</code>; threshold
+            alerts (e.g., 85% quota consumed) for Agentforce Renewal/Upsell
+            Agents.
+          </li>
+          <li>
+            <strong>Unstructured Data RAG &amp; Tableau Semantics:</strong>
+            Vector indexing of MSA templates, fallback clauses, pricing
+            playbooks; canonical ARR, NRR, Bookings, and Churn definitions.
+          </li>
+          <li>
+            <strong>Deliverables:</strong> Data 360 Ingestion &amp; Zero-Copy
+            Architecture; Usage Metering-to-Billing Pipeline Spec; Unstructured
+            RAG Index &amp; Tableau Semantics Model.
+          </li>
+        </ul>
+      </section>
+
+      <section id="ws-ta-5" class="card">
+        <h3>WS-TA 5: Security, RBAC, Shield &amp; SOX Compliance</h3>
+        <p>
+          <strong>Core Scope:</strong> Permission Set Group hierarchy,
+          OWD/Sharing rules, Named Credentials/mTLS, Shield Platform Encryption,
+          SOX segregation of duties.<br />
+          <strong>Invite:</strong> Enterprise Security Architect, Salesforce
+          Security Admin, InfoSec Lead, Internal Audit / SOX Compliance Lead.
+        </p>
+        <ul>
+          <li>
+            <strong>RBAC &amp; SOX Segregation of Duties:</strong> Modular
+            Permission Set Groups separating Product Admins, Pricing Admins,
+            Sales Reps, Deal Desk Approvers, Order Ops, and Billing Clerks; OWD,
+            Sharing Rules, Restriction Rules.
+          </li>
+          <li>
+            <strong>Data Protection &amp; Shield Encryption:</strong>
+            Deterministic vs. probabilistic encryption for tax IDs, tokens, unit
+            costs, PII; 10-year Field Audit Trail &amp; Event Monitoring.
+          </li>
+          <li>
+            <strong>Zero-Secret Authentication:</strong> External Client Apps,
+            Named Credentials, OAuth 2.0 JWT/Client Credentials, mTLS.
+          </li>
+          <li>
+            <strong>Deliverables:</strong> Persona RBAC &amp; SOX SoD Matrix;
+            Shield Encryption &amp; Audit Retention Spec; Integration
+            Authentication &amp; Zero-Trust Policy.
+          </li>
+        </ul>
+      </section>
+
+      <section id="ws-ta-6" class="card">
+        <h3>WS-TA 6: Agentforce, MCP Servers &amp; Trust Layer Engineering</h3>
+        <p>
+          <strong>Core Scope:</strong> Agent Studio topics/actions
+          (<code>GenAiPlugin</code>/<code>GenAiFunction</code>), MCP server
+          connectivity, Einstein Trust Layer masking, AI audit logging.<br />
+          <strong>Invite:</strong> AI / Agentforce Architect, InfoSec Lead, Deal
+          Desk / Legal Tech Leads, Integration Architect.
+        </p>
+        <ul>
+          <li>
+            <strong>Agent Studio Architecture:</strong> Isolated Topics
+            (<code>GenAiPlugin</code>) for Quoting, Renewal/Amendment, and
+            Contract Redline Agents; deterministic Flows/Apex/Prompt Templates
+            wrapped as <code>GenAiFunction</code> executing in running-user
+            context.
+          </li>
+          <li>
+            <strong>MCP &amp; Grounding Priority:</strong> External MCP Servers
+            registered in API Catalog; strict grounding in
+            <code>SalesTransactionContext</code>, Data 360 DMOs, and verified
+            RAG libraries.
+          </li>
+          <li>
+            <strong>Trust Layer &amp; Auditability:</strong> PII masking, Zero
+            Data Retention, deterministic validation/Advanced Approvals
+            hard-stops, and <code>ssot__GenAIGatewayRequest__dlm</code> audit
+            monitoring.
+          </li>
+          <li>
+            <strong>Deliverables:</strong> Agentforce Topic, Action &amp;
+            Permission Architecture; MCP Server &amp; Grounding Source Registry;
+            AI Trust, Financial Guardrail &amp; SOX Audit Blueprint.
+          </li>
+        </ul>
+      </section>
+
+      <section id="ws-ta-7" class="card">
+        <h3>WS-TA 7: Legacy CPQ Migration &amp; Co-Existence Engineering</h3>
+        <p>
+          <strong>Core Scope:</strong> Active contract extraction,
+          Renew-to-Revenue Management ETL into
+          <code>Asset</code
+          >/<code>AssetStatePeriod</code>/<code>AssetAction</code>, historical
+          data archiving.<br />
+          <strong>Invite:</strong> Data Migration Architect, Legacy CPQ Tech
+          Lead, ETL / MuleSoft Engineer, Billing &amp; Revenue Accounting Leads.
+        </p>
+        <ul>
+          <li>
+            <strong>Extraction, Cleansing &amp; 7-Year Archiving:</strong>
+            Active multi-year <code>Contract</code> and
+            <code>SBQQ__Subscription__c</code> filter criteria; cold
+            storage/data lake archival for expired quotes/invoices.
+          </li>
+          <li>
+            <strong>Renew-to-RM ETL Transformation:</strong> Mapping active
+            lines to <code>Asset</code>, <code>AssetStatePeriod</code>, and
+            <code>AssetAction</code>; stitching MDQ segments into sequential
+            chronological slices.
+          </li>
+          <li>
+            <strong>Dual-Engine Co-Existence &amp; Cutover Runbook:</strong>
+            Keeping mid-term legacy amendments on CPQ while routing
+            net-new/renewals to ARM; penny-for-penny ARR and deferred revenue
+            tie-out.
+          </li>
+          <li>
+            <strong>Deliverables:</strong> Legacy CPQ Extraction &amp; Archiving
+            Spec; Field-Level ETL Mapping Spec; Dual-Engine Co-Existence &amp;
+            Reconciliation Cutover Runbook.
+          </li>
+        </ul>
+      </section>
+
+      <section id="ws-ta-8" class="card">
+        <h3>WS-TA 8: DevOps, CI/CD &amp; Automated Parity Testing</h3>
+        <p>
+          <strong>Core Scope:</strong> Metadata source control
+          (<code>ContextDefinition</code>, <code>ExpressionSet</code>,
+          <code>DecisionTable</code>), sandbox seeding, pricing parity &amp;
+          load testing.<br />
+          <strong>Invite:</strong> Release Manager, DevOps / CI/CD Engineer, QA
+          Automation Lead, Salesforce Platform Lead.
+        </p>
+        <ul>
+          <li>
+            <strong
+              >Metadata Source Control &amp; Post-Deploy Activation:</strong
+            >
+            Retrieving/diffing versioned ARM metadata in Git
+            (<code>package.xml</code>); CLI scripts activating newly deployed
+            versions automatically.
+          </li>
+          <li>
+            <strong>Relational Catalog Data Seeding:</strong> SFDMU, Gearset
+            Data Deploy, or Copado Data Deploy migrating <code>Product2</code>,
+            <code>ProductClassification</code>,
+            <code>AttributeDefinition</code>, <code>ProductSellingModel</code>,
+            <code>PricebookEntry</code>, <code>RateCard</code>, and
+            <code>BillingPolicy</code> with External IDs.
+          </li>
+          <li>
+            <strong>Automated Pricing Parity &amp; Load Testing:</strong>
+            Running 100+ historical closed-won quotes against headless
+            <code>calculatePrice</code> every sprint; JMeter / k6 benchmarking
+            on 500+ line quotes.
+          </li>
+          <li>
+            <strong>Deliverables:</strong> Metadata CI/CD &amp; Post-Deploy
+            Activation Pipeline; Relational Catalog Seeding &amp; External ID
+            Strategy; Automated Pricing Parity &amp; Load Test Framework.
+          </li>
+        </ul>
+
+        <h3 id="ws-summary">Technical Workstream Summary Matrix</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Technical Workstream</th>
+                <th>Core Scope &amp; Focus</th>
+                <th>Key Technical Questions to Answer</th>
+                <th>Primary Owners</th>
+                <th>Key Architectural Deliverables</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Org Strategy, Licensing &amp; Hyperforce</strong>
+                </td>
+                <td>
+                  Multi-org vs. single-org topology, Hyperforce data residency,
+                  Revenue Management/Data 360/Agentforce license &amp; Flex
+                  Credit sizing, governor limits.
+                </td>
+                <td>
+                  &bull; Existing CRM org vs. dedicated multi-org hub?<br />&bull;
+                  Peak concurrent quotes, max line items/quote, monthly usage
+                  events?<br />&bull; Data 360 &amp; Flex Credit
+                  budget/monitoring guardrails?
+                </td>
+                <td>Enterprise Architect, Salesforce Platform Owner</td>
+                <td>
+                  Org Topology Blueprint, Consumption &amp; Credit Budget Model
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Context Service &amp; Canonical Schema</strong></td>
+                <td>
+                  Extending <code>SalesTransactionContext</code>,
+                  <code>ContextMapping</code> across Quote/Order/Asset/JSON, LDV
+                  indexing.
+                </td>
+                <td>
+                  &bull; Custom nodes/attributes/Context Tags?<br />&bull;
+                  Bi-directional mappings without Apex triggers?<br />&bull; 5M+
+                  row tables needing selective indexes/archiving?
+                </td>
+                <td>Lead ARM Technical Architect, Data Architect</td>
+                <td>
+                  Extended <code>ContextDefinition</code> Spec, 3-Bucket Data
+                  Dictionary, ERD
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Integration, Headless APIs &amp; ERP Sync</strong>
+                </td>
+                <td>
+                  Headless Business Process APIs, MuleSoft/Platform Events, ERP
+                  GL &amp; provisioning contracts.
+                </td>
+                <td>
+                  &bull; External channels &amp; sub-second latency SLAs?<br />&bull;
+                  DRO Callout/Pause retries &amp; idempotency keys?<br />&bull;
+                  ERP GL journal payload contract &amp; reconciliation cadence?
+                </td>
+                <td>Integration Architect, MuleSoft &amp; ERP Leads</td>
+                <td>
+                  API Contract Specs (OpenAPI/JSON), Event Bus &amp; Idempotency
+                  Design
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Data 360 &amp; Telemetry Pipelines</strong></td>
+                <td>
+                  Zero-copy federation, DLO ingestion, Streaming Transforms,
+                  Calculated Insights, Vector RAG.
+                </td>
+                <td>
+                  &bull; Zero-Copy vs. batch/streaming ingestion?<br />&bull;
+                  Deduplication window &amp; late-data grace period?<br />&bull;
+                  Unstructured document repos for RAG?
+                </td>
+                <td>Data 360 Architect, Data Engineering Lead</td>
+                <td>
+                  Data 360 Ingestion &amp; Aggregation Spec, Credit Burn
+                  Forecast
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Security, RBAC, Shield &amp; SOX Controls</strong>
+                </td>
+                <td>
+                  Permission Set Groups, OWD/Sharing, Named Credentials/mTLS,
+                  Shield Encryption, SOX SoD.
+                </td>
+                <td>
+                  &bull; How PSGs enforce SOX segregation of duties?<br />&bull;
+                  Deterministic vs. probabilistic Shield encryption?<br />&bull;
+                  External Client Apps / Named Credentials / OAuth 2.0 / mTLS?
+                </td>
+                <td>Security Architect, InfoSec &amp; Compliance Leads</td>
+                <td>
+                  RBAC Matrix, Shield Encryption Map, SOX Audit Control Spec
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Agentforce, MCP &amp; Trust Layer Eng.</strong></td>
+                <td>
+                  Agent Studio topics/actions
+                  (<code>GenAiPlugin</code>/<code>GenAiFunction</code>), MCP
+                  servers, Trust Layer masking, AI audit logs.
+                </td>
+                <td>
+                  &bull; User-context execution for wrapped APIs/Flows/MCP?<br />&bull;
+                  Hard-stops preventing unauthorized discounts?<br />&bull; Data
+                  360 AI audit log retention?
+                </td>
+                <td>AI / Agentforce Architect, InfoSec Lead</td>
+                <td>
+                  Agent Guardrail &amp; Prompt Spec, MCP Registry, AI Audit
+                  Schema
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Legacy CPQ Migration &amp; Archiving</strong></td>
+                <td>
+                  Active contract extraction, Renew-to-RM ETL into Asset ledger,
+                  historical archiving.
+                </td>
+                <td>
+                  &bull; ETL logic converting
+                  <code>Contract</code
+                  >/<code>SBQQ__Subscription__c</code>?<br />&bull; Co-existence
+                  routing without ERP collisions?<br />&bull; 7+ year archive
+                  target (Data 360 vs. data lake)?
+                </td>
+                <td>Data Migration Lead, CPQ Technical Architect</td>
+                <td>
+                  CPQ-to-RM Field Mapping Spec, Reconciliation &amp; Cutover
+                  Runbook
+                </td>
+              </tr>
+              <tr>
+                <td><strong>DevOps, CI/CD &amp; Automated Testing</strong></td>
+                <td>
+                  Metadata source control, sandbox seeding, pricing parity &amp;
+                  load testing.
+                </td>
+                <td>
+                  &bull; Git diff/deploy for versioned ARM metadata?<br />&bull;
+                  Data-seeding tool (SFDMU/Gearset/Copado) for catalog?<br />&bull;
+                  Automated 100+ quote <code>calculatePrice</code> regression
+                  suite?
+                </td>
+                <td>Release Manager, DevOps &amp; QA Automation Leads</td>
+                <td>
+                  Branching &amp; Deployment Pipeline, Automated Pricing Parity
+                  Suite
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <hr />
+
+      <!-- Part 4-->
+      <!-- Legacy CPQ to Revenue Management -->
+      <h1 id="cpq_to_RM">Legacy CPQ to Revenue Management</h1>
+
+      <h2 style="margin-top: 0">Core Revenue Management Components</h2>
+
+      <section id="core-engines" class="card">
+        <ul>
+          <li>
+            <strong>Context Service (<code>ContextDefinition</code>):</strong>
+            Hydrate &rarr; Transform &rarr; Persist lifecycle. Always extend
+            <code>SalesTransactionContext</code>; keep mappings lean to avoid
+            memory bloat.
+          </li>
+          <li>
+            <strong
+              >Product Catalog Management (PCM) &amp; Configurator:</strong
+            >
+            <code>ProductCatalog</code>, <code>ProductCategory</code>,
+            <code>ProductClassification</code>,
+            <code>AttributeDefinition</code>, <code>ProductSellingModel</code>,
+            CML (<code>ProductConfigurationRule</code>),
+            <code>ProductQualification</code>. Eliminate SKU sprawl; isolate
+            technical SKUs.
+          </li>
+          <li>
+            <strong>Salesforce Pricing &amp; Rate Management:</strong>
+            <code>ExpressionSet</code>, <code>PriceAdjustmentSchedule</code>,
+            <code>DecisionTable</code>, <code>RateCard</code>, Pricing
+            Waterfall. Modularize procedures; bind margin floors to approvals.
+          </li>
+          <li>
+            <strong>CLM &amp; Approvals:</strong> <code>Contract</code>,
+            <code>ContractDocumentVersion</code>, <code>DocumentTemplate</code>,
+            <code>ClauseCategoryConfiguration</code>, Advanced Approvals,
+            Obligation Management. Unify human and agent approvals.
+          </li>
+          <li>
+            <strong>Dynamic Revenue Orchestrator (DRO):</strong>
+            <code>ProductFulfillmentDecompRule</code> (1:1, 1:Many, Many:1),
+            <code>ProductFulfillmentScenario</code>,
+            <code>FulfillmentStepDefinition</code>. Attach rules to
+            Classifications; use async Pause patterns.
+          </li>
+          <li>
+            <strong>Data 360, Agentforce &amp; Headless APIs:</strong> Aggregate
+            raw usage in Data 360; enforce user-context AI execution &amp; Zero
+            Data Retention; expose REST/Invocable APIs
+            (<code>calculatePrice</code>, <code>createQuote</code>,
+            <code>placeOrder</code>, <code>initiateAmendment</code>,
+            <code>initiateRenewal</code>).
+          </li>
+        </ul>
+
+        <h4>Asset Lifecycle Ledger Objects</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Object</th>
+                <th>Architectural Role</th>
+                <th>What It Tracks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Asset</code></td>
+                <td>Continuous Entitlement Header</td>
+                <td>
+                  Current active quantity, MRR/ARR, lifecycle status, current
+                  period dates for the Account.
+                </td>
+              </tr>
+              <tr>
+                <td><code>AssetStatePeriod</code></td>
+                <td>Chronological Time-Series Ledger</td>
+                <td>
+                  Non-overlapping date slices (<code>StartDate</code> to
+                  <code>EndDate</code>) with exact quantity, unit price, and MRR
+                  per slice.
+                </td>
+              </tr>
+              <tr>
+                <td><code>AssetAction</code></td>
+                <td>Immutable Change Audit Ledger</td>
+                <td>
+                  Every lifecycle event (Initial Sale, Upsell, Downsell,
+                  Renewal, Cancellation) with <code>QuantityChange</code> and
+                  <code>MrrChange</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><code>AssetActionSource</code></td>
+                <td>SOX Transaction Provenance</td>
+                <td>
+                  Links every <code>AssetAction</code> back to the exact
+                  <code>OrderItem</code> and <code>QuoteLineItem</code>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Five-Step ASC 606 / IFRS 15 Mapping</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ASC 606 / IFRS 15 Step</th>
+                <th>How Revenue Management Captures &amp; Governs the Data</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Identify the Contract</strong></td>
+                <td>
+                  Anchored by signed <code>Contract</code>, <code>Order</code>,
+                  and co-termed <code>AssetStatePeriod</code> records.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>2. Identify Performance Obligations (POBs)</strong>
+                </td>
+                <td>
+                  Separated via <code>ProductClassification</code> and DRO
+                  <code>FulfillmentOrderLineItem</code> decomposition into
+                  distinct POBs.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3. Determine Transaction Price</strong></td>
+                <td>
+                  Derived from net <code>OrderItem</code> totals, variable
+                  <code>RateCard</code> estimates, and
+                  <code>AssetAction</code> deltas.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>4. Allocate Transaction Price (SSP)</strong></td>
+                <td>
+                  Evaluates Standalone Selling Price (SSP) bands via
+                  <code>DecisionTable</code> and <code>ExpressionSet</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>5. Recognize Revenue</strong></td>
+                <td>
+                  Point-in-Time upon DRO Milestone completion or Over-Time
+                  ratably across <code>AssetStatePeriod</code> dates.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <div class="callout teal">
+          <strong>Mental Model Shift:</strong><br />
+          Legacy CPQ:
+          <code
+            >SBQQ__Quote__c &rarr; Order &rarr; Contract &rarr;
+            SBQQ__Subscription__c</code
+          >
+          (Cloned on every change)<br />
+          Native ARM:
+          <code
+            >Quote &rarr; Order &rarr; DRO (FulfillmentOrder) &rarr; Asset +
+            AssetStatePeriod &rarr; BillingSchedule / Invoice</code
+          >
+          <em
+            >(<code>Contract</code> sits alongside as an optional legal/CLM
+            wrapper)</em
+          >
+        </div>
+
+        <h2>CPQ Objects Removed Completely</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Removed Legacy CPQ / Billing Object</th>
+                <th>Why It Was Removed in Revenue Management</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <code>SBQQ__Quote__c</code> &amp;
+                  <code>SBQQ__QuoteLine__c</code>
+                </td>
+                <td>
+                  Replaced by standard Salesforce <code>Quote</code> and
+                  <code>QuoteLineItem</code> objects.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>SBQQ__Subscription__c</code> &amp;
+                  <code>SBQQ__SubscribedAsset__c</code>
+                </td>
+                <td>
+                  Eliminated entirely. Every entitlement is unified under the
+                  native <code>Asset</code> ledger.
+                </td>
+              </tr>
+              <tr>
+                <td><code>SBQQ__QuoteLineGroup__c</code></td>
+                <td>
+                  Multi-year ramps and line groupings run natively inside
+                  <code>SalesTransactionContext</code> and
+                  <code>QuoteLineItem</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><code>SBQQ__SummaryVariable__c</code></td>
+                <td>
+                  Summary aggregations compute dynamically in memory via
+                  <code>ExpressionSet</code> and Context Service rollups.
+                </td>
+              </tr>
+              <tr>
+                <td><code>SBQQ__CustomScript__c</code> (JavaScript QCP)</td>
+                <td>
+                  Replaced by server-side <code>ExpressionSet</code> procedures
+                  and <code>ContextDefinition</code> mappings.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>SBQQ__QuoteProcess__c</code> &amp;
+                  <code>SBQQ__ProcessInput__c</code>
+                </td>
+                <td>
+                  Replaced by Product Discovery / Catalog Categories and
+                  Agentforce Quoting Agents.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>SBQQ__TemplateSection__c</code> /
+                  <code>SBQQ__LineColumn__c</code>
+                </td>
+                <td>
+                  XSL-FO template objects replaced by Word/PDF
+                  <code>DocumentTemplate</code> in Salesforce Contracts.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>CPQ Objects Replaced by Native ARM Engines</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Legacy CPQ / Billing Object</th>
+                <th>Native Revenue Management Replacement</th>
+                <th>Architectural Shift</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <code>SBQQ__ProductOption__c</code> &amp;
+                  <code>SBQQ__Feature__c</code>
+                </td>
+                <td>
+                  <code>ProductComponentGroup</code> &amp;
+                  <code>ProductRelatedComponent</code>
+                </td>
+                <td>
+                  Native multi-level bundle hierarchy supporting omnichannel
+                  commerce and APIs.
+                </td>
+              </tr>
+              <tr>
+                <td><code>SBQQ__ConfigurationAttribute__c</code></td>
+                <td>
+                  <code>AttributeDefinition</code> +
+                  <code>*Attribute</code> tables
+                </td>
+                <td>
+                  Key-value tables hydrating automatically into
+                  <code>SalesTransactionItemAttribute</code>.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>SBQQ__ProductRule__c</code> &amp;
+                  <code>SBQQ__ErrorCondition__c</code>
+                </td>
+                <td>
+                  <code>ProductConfigurationRule</code> (CML) &amp;
+                  <code>ProductQualification</code>
+                </td>
+                <td>
+                  Declarative CML and Decision Tables replacing sequential rule
+                  chains.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>SBQQ__PriceRule__c</code>,
+                  <code>SBQQ__PriceCondition__c</code>,
+                  <code>SBQQ__PriceAction__c</code>
+                </td>
+                <td><code>ExpressionSet</code> (Pricing Procedures)</td>
+                <td>
+                  Visual in-memory calculation pipelines inside
+                  <code>SalesTransactionContext</code>.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>SBQQ__LookupQuery__c</code> &amp;
+                  <code>SBQQ__DiscountSchedule__c</code>
+                </td>
+                <td>
+                  <code>DecisionTable</code> &amp;
+                  <code>PriceAdjustmentSchedule</code> / <code>RateCard</code>
+                </td>
+                <td>
+                  Indexed matrix lookups and native volume, slab, and
+                  consumption rate cards.
+                </td>
+              </tr>
+              <tr>
+                <td><code>SBQQ__ContractedPrice__c</code></td>
+                <td>
+                  <code>PricebookRateCard</code> / Contract Pricing
+                  <code>DecisionTable</code>
+                </td>
+                <td>
+                  Account-specific contracted rates evaluated natively inside
+                  Pricing Procedures.
+                </td>
+              </tr>
+              <tr>
+                <td>Post-Order Apex Triggers / CPQ Order Splits</td>
+                <td>
+                  DRO (<code>ProductFulfillmentDecompRule</code>,
+                  <code>FulfillmentOrder</code>)
+                </td>
+                <td>
+                  Declarative commercial-to-technical decomposition and swimlane
+                  orchestration.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  Cloned <code>SBQQ__Subscription__c</code> Amendment Rows
+                </td>
+                <td>
+                  <code>Asset</code> + <code>AssetStatePeriod</code> +
+                  <code>AssetAction</code> + <code>AssetActionSource</code>
+                </td>
+                <td>
+                  Immutable time-series chronological slices and delta audit
+                  ledgers.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>blng__BillingRule__c</code> /
+                  <code>blng__InvoiceScheduler__c</code>
+                </td>
+                <td>
+                  <code>BillingPolicy</code>, <code>BillingTreatment</code>,
+                  <code>BillingScheduleGroup</code>,
+                  <code>BillingSchedule</code>,
+                  <code>Invoice</code>
+                </td>
+                <td>
+                  Core-native billing schedules, usage entitlements, and invoice
+                  generation.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Field-Level ETL Mapping Specification - Example, Assets</h2>
+        <p>
+          <strong>Execution Order:</strong> Prerequisites
+          (<code>Product2</code>, <code>ProductSellingModel</code>,
+          <code>AttributeDefinition</code>) &rarr; Step 1:
+          <code>Asset</code> &rarr; Step 2: <code>AssetStatePeriod</code> &rarr;
+          Step 3: <code>AssetAction</code> &rarr; Step 4:
+          <code>AssetAttribute</code> &rarr; Step 5:
+          <code>AssetContractRelationship</code>.
+        </p>
+
+        <h4>Table A: <code>Asset</code> (Parent Entitlement Header)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Legacy CPQ Source Object &amp; Field</th>
+                <th>Target <code>Asset</code> Field</th>
+                <th>Transformation &amp; Business Logic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>SBQQ__Subscription__c.Id</code></td>
+                <td><code>Legacy_CPQ_Sub_Id__c</code> <em>(Ext ID)</em></td>
+                <td>
+                  Store root subscription ID for idempotent upserts and audit
+                  lineage.
+                </td>
+              </tr>
+              <tr>
+                <td><code>SBQQ__Subscription__c.SBQQ__Account__c</code></td>
+                <td><code>AccountId</code></td>
+                <td>Direct 1:1 lookup to Account.</td>
+              </tr>
+              <tr>
+                <td><code>SBQQ__Subscription__c.SBQQ__Product__c</code></td>
+                <td><code>Product2Id</code></td>
+                <td>
+                  Map via SKU Crosswalk Table if legacy SKUs were consolidated.
+                </td>
+              </tr>
+              <tr>
+                <td><code>SBQQ__Subscription__c.SBQQ__ProductName__c</code></td>
+                <td><code>Name</code></td>
+                <td>Set to commercial <code>Product2.Name</code>.</td>
+              </tr>
+              <tr>
+                <td><code>SBQQ__Subscription__c.SBQQ__Quantity__c</code></td>
+                <td><code>Quantity</code></td>
+                <td>
+                  Sum net active quantity across root + revised amendment rows
+                  (100 + 20 = 120).
+                </td>
+              </tr>
+              <tr>
+                <td><code>SBQQ__Subscription__c.SBQQ__NetPrice__c</code></td>
+                <td><code>Price</code></td>
+                <td>
+                  Net unit price or annualized net amount per org configuration.
+                </td>
+              </tr>
+              <tr>
+                <td><code>SBQQ__Subscription__c.SBQQ__StartDate__c</code></td>
+                <td><code>LifecycleStartDate</code></td>
+                <td>
+                  Earliest start date (<code>YYYY-MM-DDT00:00:00Z</code>).
+                </td>
+              </tr>
+              <tr>
+                <td><code>SBQQ__Subscription__c.SBQQ__EndDate__c</code></td>
+                <td><code>LifecycleEndDate</code></td>
+                <td>
+                  Co-termed end date (<code>YYYY-MM-DDT23:59:59Z</code>); null
+                  for Evergreen.
+                </td>
+              </tr>
+              <tr>
+                <td><code>Contract.EndDate</code></td>
+                <td><code>UsageEndDate</code></td>
+                <td>
+                  Aligns operational entitlement end date with legal contract
+                  expiration.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>SBQQ__Subscription__c.SBQQ__RenewalUpliftRate__c</code>
+                </td>
+                <td><code>Renewal_Uplift_Cap__c</code> <em>(Custom)</em></td>
+                <td>
+                  Carry forward negotiated renewal price-increase cap (%).
+                </td>
+              </tr>
+              <tr>
+                <td>Constant / Crosswalk</td>
+                <td><code>ProductSellingModelId</code></td>
+                <td>
+                  Lookup to <code>ProductSellingModel</code> (Termed
+                  Annual/Monthly, Evergreen).
+                </td>
+              </tr>
+              <tr>
+                <td>Constant</td>
+                <td><code>Status</code></td>
+                <td>
+                  Set to <code>'Active'</code> (or <code>'Installed'</code>).
+                </td>
+              </tr>
+              <tr>
+                <td>Constant</td>
+                <td><code>HasLifecycleManagement</code></td>
+                <td>
+                  Set to <code>true</code> (required for
+                  <code>InitiateAmendment</code> /
+                  <code>InitiateRenewal</code>).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>
+          Table B: <code>AssetStatePeriod</code> (Time-Series Chronological
+          Slice)
+        </h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Legacy CPQ Source Object &amp; Field</th>
+                <th>Target <code>AssetStatePeriod</code> Field</th>
+                <th>Transformation &amp; Business Logic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Asset.Id</code> <em>(From Step 1)</em></td>
+                <td><code>AssetId</code></td>
+                <td>
+                  Link to parent Asset via <code>Legacy_CPQ_Sub_Id__c</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><code>SBQQ__Subscription__c.SBQQ__StartDate__c</code></td>
+                <td><code>StartDate</code></td>
+                <td>
+                  Slice start timestamp (<code>YYYY-MM-DDT00:00:00Z</code>).
+                </td>
+              </tr>
+              <tr>
+                <td><code>SBQQ__Subscription__c.SBQQ__EndDate__c</code></td>
+                <td><code>EndDate</code></td>
+                <td>
+                  Slice end timestamp (<code>YYYY-MM-DDT23:59:59Z</code>); zero
+                  gaps/overlaps.
+                </td>
+              </tr>
+              <tr>
+                <td><code>SBQQ__Subscription__c.SBQQ__Quantity__c</code></td>
+                <td><code>Quantity</code></td>
+                <td>Net active quantity valid during this date slice.</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>SBQQ__Subscription__c.SBQQ__CustomerPrice__c</code>
+                </td>
+                <td><code>Amount</code></td>
+                <td>Total net contracted dollar amount for this slice.</td>
+              </tr>
+              <tr>
+                <td>Derived Formula</td>
+                <td><code>Mrr</code></td>
+                <td>Normalize <code>Amount / Term_Months</code>.</td>
+              </tr>
+              <tr>
+                <td>Derived Formula</td>
+                <td><code>UnitPrice</code></td>
+                <td>
+                  <code>Amount / Quantity / Term_Months</code> (or annualized
+                  per org convention).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>
+          Table C: <code>AssetAction</code> &amp; Table D:
+          <code>AssetContractRelationship</code>
+        </h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Target Object</th>
+                <th>Source Field</th>
+                <th>Target Field</th>
+                <th>Transformation &amp; Business Logic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>AssetAction</code></td>
+                <td><code>Asset.Id</code></td>
+                <td><code>AssetId</code></td>
+                <td>Link to parent Asset.</td>
+              </tr>
+              <tr>
+                <td><code>AssetAction</code></td>
+                <td>Constant</td>
+                <td><code>Category</code></td>
+                <td>
+                  <code>'Initial Sale'</code> (or <code>'Migration'</code>).
+                </td>
+              </tr>
+              <tr>
+                <td><code>AssetAction</code></td>
+                <td><code>SBQQ__Subscription__c.SBQQ__StartDate__c</code></td>
+                <td><code>ActionDate</code></td>
+                <td><code>YYYY-MM-DDT00:00:00Z</code>.</td>
+              </tr>
+              <tr>
+                <td><code>AssetAction</code></td>
+                <td>
+                  <code>Asset.Quantity</code> / <code>AssetStatePeriod</code>
+                </td>
+                <td>
+                  <code>QuantityChange</code>, <code>Amount</code>,
+                  <code>MrrChange</code>
+                </td>
+                <td>Positive net baseline values so ARR/NRR tie out.</td>
+              </tr>
+              <tr>
+                <td><code>AssetAction</code></td>
+                <td><code>Contract.ContractNumber</code></td>
+                <td><code>Description</code></td>
+                <td>
+                  <code
+                    >"Migrated from Legacy CPQ Contract [ContractNumber] / Sub
+                    [Name]"</code
+                  >.
+                </td>
+              </tr>
+              <tr>
+                <td><code>AssetContractRelationship</code></td>
+                <td>
+                  <code>Asset.Id</code> / <code>SBQQ__Contract__c</code> / Dates
+                </td>
+                <td>
+                  <code>AssetId</code>, <code>ContractId</code>,
+                  <code>StartDate</code>, <code>EndDate</code>
+                </td>
+                <td>
+                  Optional legal wrapper link without bottlenecking operations.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Data Migration Strategy: Build from Scratch vs. Bulk-Load</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Revenue Management Layer</th>
+                <th>Build vs. Export/Load</th>
+                <th>Practical Architect Approach</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong
+                    >Context Service (<code>ContextDefinition</code>)</strong
+                  >
+                </td>
+                <td>Built from Scratch</td>
+                <td>
+                  Clone <code>SalesTransactionContext</code> and configure
+                  nodes, attributes, Tags, and Mappings manually.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong
+                    >Pricing (<code>ExpressionSet</code>) &amp; Rules</strong
+                  >
+                </td>
+                <td>Built from Scratch</td>
+                <td>
+                  Redesign Price Rules, Discount Schedules, and QCP into modular
+                  <code>ExpressionSet</code>s &amp; CML rules.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Product Catalog &amp; Attributes</strong></td>
+                <td>Redesigned, Then Bulk-Loaded</td>
+                <td>
+                  Rationalize SKUs into Classifications/Attributes first, then
+                  bulk-load via SFDMU or Data Loader.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Price Books, Tiers &amp; Lookup Tables</strong></td>
+                <td>Transformed, Then Bulk-Loaded</td>
+                <td>
+                  Reformat exported CSVs to <code>PriceAdjustmentTier</code>,
+                  <code>RateCardEntry</code>, and
+                  <code>DecisionTable</code> schemas.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Active Customer Assets</strong></td>
+                <td>Automated ETL Migration</td>
+                <td>
+                  Field-level ETL converting active <code>Contract</code> &amp;
+                  <code>SBQQ__Subscription__c</code> into Asset ledger
+                  (<code>TECH-019</code>).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Refactoring Matrix</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Legacy Salesforce CPQ (<code>SBQQ__</code>)</th>
+                <th>Native Revenue Management Target Architecture</th>
+                <th>Architectural Refactoring Pattern</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Product2</code> + Configuration Attributes</td>
+                <td>
+                  <code>Product2</code> + <code>ProductClassification</code> +
+                  <code>AttributeDefinition</code> +
+                  <code>ProductSellingModel</code>
+                </td>
+                <td>
+                  Collapse regional/tier variants into base SKUs with dynamic
+                  attributes and selling models.
+                </td>
+              </tr>
+              <tr>
+                <td>Product Rules (Selection, Validation, Alert)</td>
+                <td>
+                  Constraint Builder (<code>ProductConfigurationRule</code>) +
+                  <code>ProductQualification</code>
+                </td>
+                <td>
+                  Rewrite bundle inclusions/exclusions in CML; move eligibility
+                  to Decision Tables.
+                </td>
+              </tr>
+              <tr>
+                <td>Price Rules, Lookup Queries &amp; Discount Schedules</td>
+                <td>
+                  <code>ExpressionSet</code> + <code>DecisionTable</code> +
+                  <code>PriceAdjustmentSchedule</code>
+                </td>
+                <td>
+                  Consolidate Price Rules into modular Pricing Procedures backed
+                  by indexed Decision Tables.
+                </td>
+              </tr>
+              <tr>
+                <td>QCP JavaScript (<code>SBQQ__CustomScript__c</code>)</td>
+                <td>
+                  <code>ExpressionSet</code> +
+                  <code>SalesTransactionContext</code> + Invocable Apex
+                </td>
+                <td>
+                  Replace client-side JS with server-side Expression Sets;
+                  reserve Apex for external callouts.
+                </td>
+              </tr>
+              <tr>
+                <td>Twin Fields (Quote Line &rarr; Order &rarr; Sub)</td>
+                <td><code>ContextMapping</code></td>
+                <td>
+                  Replace field-name matching with bi-directional Context
+                  Mappings across Quote, Order, Asset.
+                </td>
+              </tr>
+              <tr>
+                <td>Quote Line Groups &amp; MDQ</td>
+                <td>
+                  Ramps + <code>SalesTransactionItem</code> +
+                  <code>AssetStatePeriod</code>
+                </td>
+                <td>
+                  Refactor MDQ lines into native Ramp Deals creating
+                  chronological slices.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>Contract</code> + <code>SBQQ__Subscription__c</code>
+                </td>
+                <td>
+                  <code>Asset</code> + <code>AssetStatePeriod</code> +
+                  <code>AssetAction</code> + <code>AssetActionSource</code>
+                </td>
+                <td>
+                  Replace cloned rows with anchor Asset + immutable time-series
+                  slices and delta ledgers.
+                </td>
+              </tr>
+              <tr>
+                <td>CPQ Quote Templates (XSL-FO)</td>
+                <td>
+                  Salesforce Contracts (<code>DocumentTemplate</code>) + Clause
+                  Library
+                </td>
+                <td>
+                  Migrate static XSL-FO templates to Word/PDF with conditional
+                  legal clauses and redlining.
+                </td>
+              </tr>
+              <tr>
+                <td>CPQ Custom Triggers &amp; Order Splits</td>
+                <td>DRO (<code>ProductFulfillmentDecompRule</code>)</td>
+                <td>
+                  Move order splitting/provisioning out of Apex into declarative
+                  DRO rules and swimlanes.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
